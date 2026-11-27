@@ -1,7 +1,7 @@
 
 # CS2:GO, A mod that adds some CS2 features and content to CS:GO.
 
-[![Discord](https://img.shields.io/discord/000000000000000000?label=Discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/4AeURZa2p2)
+Discord Server: https://discord.gg/4AeURZa2p2
 # MainMenu
 - All of the core UI changes.
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/78a5b84b-a082-4636-b086-65bb42334cbc" />
