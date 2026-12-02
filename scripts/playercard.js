@@ -12,6 +12,9 @@ var playerCard = ( function (){
 	var _m_ShowLockedRankSkillGroupState = false;
 	var _m_cp = $.GetContextPanel();
 
+	var _m_miniProfileCache = {};
+	var _m_bgReqId = 0;
+
 	var _Init = function()
 	{
 		_m_xuid = $.GetContextPanel().GetAttributeString( 'xuid', 'no XUID found' );
@@ -19,11 +22,6 @@ var playerCard = ( function (){
 		_m_bShownInFriendsList = $.GetContextPanel().GetAttributeString( 'data-slot', '' );
 
 		_RegisterForInventoryUpdate();
-
-		                                                                                              
-
-		                                                                          
-		                                                                                                             
 
 		if ( !_m_isSelf )
 			FriendsListAPI.RequestFriendProfileUpdateFromScript( _m_xuid );
@@ -42,6 +40,7 @@ var playerCard = ( function (){
 			{
 				_m_InventoryUpdatedHandler = $.RegisterForUnhandledEvent( 'PanoramaComponent_MyPersona_InventoryUpdated', _UpdateAvatar );
 			}
+			_SetPlayerBackground();
 		} );
 
 		$.RegisterEventHandler( 'UnreadyForDisplay', _m_cp, function()
@@ -51,9 +50,10 @@ var playerCard = ( function (){
 				$.UnregisterForUnhandledEvent( 'PanoramaComponent_MyPersona_InventoryUpdated', _m_InventoryUpdatedHandler );
 				_m_InventoryUpdatedHandler = null;
 			}
+			_StopBackgroundMovie();
 		} );
 	};
-	
+
 	var _FillOutFriendCard = function ()
 	{
 		if ( _m_xuid )
@@ -61,7 +61,6 @@ var playerCard = ( function (){
 			_m_currentLvl = FriendsListAPI.GetFriendLevel( _m_xuid );
 			_m_ShowLockedRankSkillGroupState = !_IsPlayerPrime() && _HasXpProgressToFreeze();
 
-			                                           
 			_SetName();
 			_SetAvatar();
 			_SetFlairItems();
@@ -69,7 +68,6 @@ var playerCard = ( function (){
 			_SetRank();
 			_SetPrimeUpsell();
 
-			                                                                     
 			if ( _m_isSelf )
 			{
 				if ( MyPersonaAPI.GetPipRankWins( "Competitive" ) >= 0 )
@@ -82,7 +80,8 @@ var playerCard = ( function (){
 				else
 				{
 					var elToggleBtn = $.GetContextPanel().FindChildInLayoutFile( 'SkillGroupExpand' );
-					elToggleBtn.visible = false;
+					if ( elToggleBtn )
+						elToggleBtn.visible = false;
 				}
 			}
 			else
@@ -90,7 +89,6 @@ var playerCard = ( function (){
 				_SetAllSkillGroups();
 			}
 
-			                          
 			if( _m_bShownInFriendsList )
 			{
 				$.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCommendations' ).AddClass('hidden');
@@ -107,8 +105,6 @@ var playerCard = ( function (){
 
 	var _ProfileUpdated = function( xuid )
 	{
-		                                                                                                           
-		                                  
 		if ( _m_xuid === xuid )
 			_FillOutFriendCard();
 	};
@@ -130,40 +126,186 @@ var playerCard = ( function (){
 			elAvatar.SetAttributeString( 'xuid', _m_xuid );
 			elAvatar.BLoadLayout( 'file://{resources}/layout/avatar.xml', false, false );
 			elAvatar.BLoadLayoutSnippet( "AvatarPlayerCard" );
-			                                                                   
 			Avatar.Init( elAvatar, _m_xuid, 'playercard' );
 
 			elParent.MoveChildBefore( elAvatar, $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardName' ) );
 		}
 		else
 		{
-			                                                                           
 			Avatar.Init( elAvatarExisting, _m_xuid, 'playercard' );
 		}
 	};
 
-	var _SetPlayerBackground = function()
+	var _XuidToAccountId = function( xuid )
 	{
+		if ( !xuid || typeof xuid !== 'string' || !/^\d+$/.test( xuid ) )
+			return null;
+
+		var acc = 0;
+		for ( var i = 0; i < xuid.length; i++ )
+		{
+			acc = ( acc * 10 + ( xuid.charCodeAt( i ) - 48 ) ) % 4294967296;
+		}
+
+		acc = acc >>> 0;
+		return acc > 0 ? acc : null;
+	};
+
+	var _StopBackgroundMovie = function()
+	{
+		var elAnimBg = $.GetContextPanel().FindChildInLayoutFile( 'AnimBackground' );
+		var elBgHtml = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardBgHtml' );
+
+		if ( elBgHtml )
+			elBgHtml.visible = false;
+
+		if ( elAnimBg )
+			elAnimBg.visible = false;
+	};
+
+	var _ApplyStaticPlayerBackground = function( fallbackUrl )
+	{
+		var elBgImage = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardBg' );
+		if ( !elBgImage )
+			return;
+
+		if ( fallbackUrl )
+		{
+			elBgImage.style.backgroundImage = 'url("' + fallbackUrl + '")';
+			elBgImage.style.backgroundPosition = '50% 50%';
+			elBgImage.style.backgroundSize = 'cover';
+			elBgImage.style.backgroundRepeat = 'no-repeat';
+			elBgImage.style.blur = 'gaussian(2,2,1)';
+			elBgImage.AddClass( 'player-card-bg-anim' );
+			elBgImage.visible = true;
+			return;
+		}
+
 		var flairDefIdx = FriendsListAPI.GetFriendDisplayItemDefFeatured( _m_xuid );
 		var flairItemId = InventoryAPI.GetFauxItemIDFromDefAndPaintIndex( flairDefIdx, 0 );
 		var imagePath = InventoryAPI.GetItemInventoryImage( flairItemId );
-		var elBgImage = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardBg' );
-		
-		elBgImage.style.backgroundImage =  ( imagePath ) ? 'url("file://{images_econ}' + imagePath + '_large.png")' : 'none';
-        elBgImage.style.backgroundPosition = '50% 50%';
-        elBgImage.style.backgroundSize = 'auto 165%';
-        elBgImage.style.backgroundRepeat = 'no-repeat';
-        elBgImage.style.blur = 'fastgaussian(1,1,1)';
-        elBgImage.AddClass('player-card-bg-anim');
+
+		elBgImage.style.backgroundImage = ( imagePath ) ? 'url("file://{images_econ}' + imagePath + '_large.png")' : 'none';
+		elBgImage.style.backgroundPosition = '50% 50%';
+		elBgImage.style.backgroundSize = 'auto 165%';
+		elBgImage.style.backgroundRepeat = 'no-repeat';
+		elBgImage.style.blur = 'gaussian(2,2,1)';
+		elBgImage.AddClass( 'player-card-bg-anim' );
+		elBgImage.visible = true;
+	};
+
+	var _ApplyMiniProfileResult = function( entry )
+	{
+		var elAnimBg = $.GetContextPanel().FindChildInLayoutFile( 'AnimBackground' );
+		var elBgHtml = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardBgHtml' );
+
+		if ( elBgHtml && entry && entry.videoUrl )
+		{
+			var html = '<html><body style="margin:0;overflow:hidden;background:transparent;">' +
+				'<video src="' + entry.videoUrl + '" autoplay loop muted playsinline ' +
+				'style="width:100%;height:100%;object-fit:cover;"></video>' +
+				'</body></html>';
+
+			elBgHtml.SetURL( 'data:text/html;charset=utf-8,' + encodeURIComponent( html ) );
+
+			if ( elAnimBg )
+				elAnimBg.visible = true;
+			elBgHtml.visible = true;
+
+			var elBgImage = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardBg' );
+			if ( elBgImage )
+				elBgImage.visible = false;
+
+			return;
+		}
+
+		_StopBackgroundMovie();
+		_ApplyStaticPlayerBackground( entry ? entry.staticUrl : null );
+	};
+
+	var _ParseMiniProfileJson = function( raw )
+	{
+		if ( !raw )
+			return { videoUrl: null, staticUrl: null };
+
+		var data = raw;
+		if ( typeof raw === 'string' )
+		{
+			try { data = JSON.parse( raw ); }
+			catch ( e ) { return { videoUrl: null, staticUrl: null }; }
+		}
+
+		if ( typeof data !== 'object' )
+			return { videoUrl: null, staticUrl: null };
+
+		var bg = data.profile_background;
+		if ( !bg || typeof bg !== 'object' )
+			return { videoUrl: null, staticUrl: null };
+
+		var videoUrl = bg[ 'video/webm' ] || bg.webm || bg.movie_webm || null;
+		var staticUrl = bg[ 'image/jpeg' ] || bg[ 'image/png' ] || bg.image || bg.image_large || null;
+
+		return {
+			videoUrl: ( typeof videoUrl === 'string' && videoUrl.length > 0 ) ? videoUrl : null,
+			staticUrl: ( typeof staticUrl === 'string' && staticUrl.length > 0 ) ? staticUrl : null
+		};
+	};
+
+	var _SetPlayerBackground = function()
+	{
+		var reqId = ++_m_bgReqId;
+		var accountId = _XuidToAccountId( _m_xuid );
+
+		_StopBackgroundMovie();
+		_ApplyStaticPlayerBackground( null );
+
+		if ( !accountId )
+			return;
+
+		var cached = _m_miniProfileCache[ accountId ];
+		if ( cached && cached.status === 'ready' )
+		{
+			_ApplyMiniProfileResult( cached );
+			return;
+		}
+
+		if ( cached && cached.status === 'loading' )
+			return;
+
+		_m_miniProfileCache[ accountId ] = { status: 'loading', videoUrl: null, staticUrl: null };
+
+		$.AsyncWebRequest( 'https://steamcommunity.com/miniprofile/' + accountId + '/json', {
+			type: 'GET',
+			dataType: 'json',
+			success: function( response )
+			{
+				var parsed = _ParseMiniProfileJson( response );
+				_m_miniProfileCache[ accountId ] = {
+					status: 'ready',
+					videoUrl: parsed.videoUrl,
+					staticUrl: parsed.staticUrl
+				};
+
+				if ( reqId !== _m_bgReqId )
+					return;
+
+				_ApplyMiniProfileResult( _m_miniProfileCache[ accountId ] );
+			},
+			error: function()
+			{
+				_m_miniProfileCache[ accountId ] = { status: 'error', videoUrl: null, staticUrl: null };
+
+				if ( reqId !== _m_bgReqId )
+					return;
+
+				_StopBackgroundMovie();
+				_ApplyStaticPlayerBackground( null );
+			}
+		} );
 	};
 
 	var _SetRank = function()
 	{
-		                                                      
-		                                                                               
-		                                                               
-		                                                                                 
-
 		var elRank = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerXp' );
 		
 		if ( !MyPersonaAPI.IsInventoryValid() || !_m_currentLvl || ( !_HasXpProgressToFreeze() && !_IsPlayerPrime() ))
@@ -183,8 +325,6 @@ var playerCard = ( function (){
 		var currentPoints = FriendsListAPI.GetFriendXp( _m_xuid ),
 		pointsPerLevel = MyPersonaAPI.GetXpPerLevel();
 
-		                       
-		var elXpBar = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerXpBarInner' );
 		var elXpBarInner = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerXpBarInner' );
 
 		if ( bHasRankToFreezeButNoPrestige )
@@ -198,17 +338,13 @@ var playerCard = ( function (){
 			elXpBarInner.GetParent().visible = true;
 		}
 
-		                    
 		var elRankText = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerRankName' );
-
-		                                                                           
 		elRankText.SetHasClass( 'player-card-prime-text', bHasRankToFreezeButNoPrestige );
-
-
 		elRank.SetHasClass( 'player-card-nonprime-locked-xp-row', bHasRankToFreezeButNoPrestige );
+
 		if ( bHasRankToFreezeButNoPrestige )
 		{
-			elRankText.text = $.Localize( '#Xp_RankName_Locked' )
+			elRankText.text = $.Localize( '#Xp_RankName_Locked' );
 		}
 		else
 		{
@@ -216,7 +352,6 @@ var playerCard = ( function (){
 			elRankText.SetDialogVariableInt( 'level', _m_currentLvl );
 		}
 
-		                              
 		var elRankIcon = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerXpIcon' );
 		elRankIcon.SetImage( 'file://{images}/icons/xp/level' + _m_currentLvl + '.png' );
 		
@@ -238,7 +373,7 @@ var playerCard = ( function (){
 		UiToolkitAPI.ShowCustomLayoutPopupParameters(
 			'',
 			'file://{resources}/layout/popups/popup_inventory_inspect.xml',
-			'itemid=' + '0' +                                                                                          
+			'itemid=' + '0' +
 			'&' + 'asyncworkitemwarning=no' +
 			'&' + 'asyncworktype=prestigecheck'
 		);
@@ -260,27 +395,6 @@ var playerCard = ( function (){
 		} );
 
 		elSkillGroupContainer.RemoveClass( 'hidden' );
-	};
-
-	var _SetSkillForLobbyTeammates= function()
-	{
-		var skillgroupType = "competitive";
-		var skillGroup = 0;
-		var wins = 0;
-		                                                                             
-		    
-		   	                                                                      
-		   	                                                                              
-		   	                                                                        
-		   	                                       
-		   	 
-		   		                                                                                     
-		   	 
-		   	    
-		   	 
-		   		                                                                                                 
-		   	 
-		    
 	};
 
 	var _SetSkillGroup = function( type )
@@ -308,11 +422,6 @@ var playerCard = ( function (){
 
 	var _ShowOtherRanksByDefault = function( elSkillGroup, type )
 	{
-		                                                                    
-		                                     
-		                                                                                          
-		                                 
-
 		var elToggleBtn = $.GetContextPanel().FindChildInLayoutFile( 'SkillGroupExpand' );
 
 		if ( type !== 'competitive' && _m_bShownInFriendsList )
@@ -323,8 +432,6 @@ var playerCard = ( function (){
 
 		elToggleBtn.visible = _m_bShownInFriendsList ? true : false;
 
-		                                                                                           
-		                    
 		if ( !_m_bShownInFriendsList && _m_isSelf )
 		{
 			_AskForLocalPlayersAdditionalSkillGroups();
@@ -335,7 +442,6 @@ var playerCard = ( function (){
 	{
 		var hintLoadSkillGroups = '';
 
-		                                                                               
 		_m_arrAdditionalSkillGroups.forEach( type => {
 			if ( FriendsListAPI.GetFriendCompetitiveRank( _m_xuid, type ) === -1 )
 			{
@@ -343,13 +449,11 @@ var playerCard = ( function (){
 			}
 		} );
 
-		                             
 		if ( hintLoadSkillGroups )
 		{
 			MyPersonaAPI.HintLoadPipRanks( hintLoadSkillGroups );
 		}
 
-		                    
 		_m_arrAdditionalSkillGroups.forEach( type => {
 			_SetSkillGroup( type );
 		} );
@@ -365,7 +469,6 @@ var playerCard = ( function (){
 		var imageName = ( typeModifier !== '' ) ? typeModifier : 'skillgroup';
 		var bNonPrimeButHasXpProgress = ( _m_ShowLockedRankSkillGroupState ) ? true : false;
 
-		                                                                                  
 		if ( bNonPrimeButHasXpProgress )
 		{
 			elSkillGroup.FindChildInLayoutFile( 'JsPlayerSkillLabel' ).SetHasClass( 'player-card-prime-text', bNonPrimeButHasXpProgress );
@@ -377,7 +480,6 @@ var playerCard = ( function (){
 
 		if ( wins < winsNeededForRank || isloading )
 		{
-			                                   
 			if ( !_m_isSelf )
 				return;
 
@@ -402,8 +504,6 @@ var playerCard = ( function (){
 		}
 		else if ( wins >= winsNeededForRank && skillGroup < 1 )
 		{
-			                       
-
 			if ( !_m_isSelf )
 				return;
 				
@@ -416,9 +516,6 @@ var playerCard = ( function (){
 			}
 			else
 			{
-				                                
-				                                         
-				                                
 				strSkillGroupString += typeModifier;
 			}
 
@@ -427,7 +524,6 @@ var playerCard = ( function (){
 		}
 		else
 		{
-			                   
 			elSkillGroup.FindChildInLayoutFile( 'JsPlayerSkillIcon' ).SetImage( 'file://{images}/icons/skillgroups/' + imageName + skillGroup + '.svg' );
 			
 			if ( bNonPrimeButHasXpProgress )
@@ -455,7 +551,6 @@ var playerCard = ( function (){
 			tooltipText = ( tooltipText !== '' ) ? tooltipText + '<br><br>' + GetMatchWinsText( elSkillGroup, wins ) : GetMatchWinsText( elSkillGroup, wins );
 		}
 
-		
 		elSkillGroup.RemoveClass( 'hidden' );
 		if ( !isloading )
 		{
@@ -480,12 +575,6 @@ var playerCard = ( function (){
 			!MyPersonaAPI.IsInventoryValid() || _IsPlayerPrime() || !_m_isSelf
 		);
 
-		                                                                                                                                       
-		                                                                     
-		                                                                              
-		                                                                                           
-		                                                       
-		          
 		elUpsellPanel.FindChildInLayoutFile( "id-player-card-prime-upsell-xp" ).visible = !_HasXpProgressToFreeze() && !_IsPlayerPrime();
 		elUpsellPanel.FindChildInLayoutFile( "id-player-card-prime-upsell-skillgroup" ).visible = !_HasXpProgressToFreeze() && !_IsPlayerPrime();
 	};
@@ -499,18 +588,14 @@ var playerCard = ( function (){
 		];
 
 		var catagoriesCount = catagories.length;
-		var hasAnyCommendations = false;
 		var countHiddenCommends = 0;
 		var elCommendsBlock = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCommendations' );
 		
 		for ( var i = 0; i < catagoriesCount; i++ )
 		{
 			catagories[ i ].value = FriendsListAPI.GetFriendCommendations( _m_xuid, catagories[ i ].key );
-			                                                                                   
-
 			var elCommend = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayer' + catagories[ i ].key );
 			
-			                                            
 			if ( !catagories[ i ].value || catagories[ i ].value === 0 )
 			{
 				elCommend.AddClass( 'hidden' );
@@ -526,22 +611,6 @@ var playerCard = ( function (){
 			}
 		}
 
-		                                                        
-		                                                                                
-		                                         
-
-		                             
-		    
-		   	                                                                                 
-		   	                      
-		    
-		       
-		    
-		   	                                                                                    
-		   	                                                                                                      
-	    
-
-		                                                                   
 		elCommendsBlock.SetHasClass( 'hidden', countHiddenCommends === catagoriesCount && !_IsPlayerPrime());
 	};
 
@@ -549,7 +618,6 @@ var playerCard = ( function (){
 	{
 		var elPrime = $.GetContextPanel().FindChildInLayoutFile( 'JsPlayerPrime' );
 
-		                                      
 		if ( !MyPersonaAPI.IsInventoryValid() )
 			elPrime.AddClass( 'hidden' );
 
@@ -565,12 +633,12 @@ var playerCard = ( function (){
 	var _IsPlayerPrime = function()
 	{
 		return FriendsListAPI.GetFriendPrimeEligible( _m_xuid );
-	}
+	};
 
 	var _HasXpProgressToFreeze = function()
 	{
 		return ( MyPersonaAPI.HasPrestige() || ( MyPersonaAPI.GetCurrentLevel() > 2 )) ? true : false;
-	}
+	};
 
 	var _SetTeam = function()
 	{
@@ -580,16 +648,12 @@ var playerCard = ( function (){
 		var teamName = MyPersonaAPI.GetMyOfficialTeamName(),
 			tournamentName = MyPersonaAPI.GetMyOfficialTournamentName();
 		
-		var showTeam = !teamName ? false : true;
-		
-		                            
 		if ( !teamName || !tournamentName )
 		{
 			$.GetContextPanel().FindChildInLayoutFile( 'JsPlayerTeam' ).AddClass( 'hidden' );
 			return;
 		}
 
-		                                                        
 		$.GetContextPanel().FindChildInLayoutFile( 'JsPlayerXp' ).AddClass( 'hidden' );
 		$.GetContextPanel().FindChildInLayoutFile( 'JsPlayerCardSkillGroupContainer' ).AddClass( 'hidden' );
 		$.GetContextPanel().FindChildInLayoutFile( 'JsPlayerTeam' ).RemoveClass( 'hidden' );
@@ -603,7 +667,6 @@ var playerCard = ( function (){
 
 	var _SetFlairItems = function()
 	{
-		                                                        
 		var flairItems = FriendsListAPI.GetFriendDisplayItemDefCount( _m_xuid );
 		var flairItemIdList = [];
 		var elFlairPanal = $.GetContextPanel().FindChildInLayoutFile( 'FlairCarouselAndControls' );
@@ -621,7 +684,6 @@ var playerCard = ( function (){
 			flairItemIdList.push( flairItemId );
 		}
 
-		                                                                       
 		$.GetContextPanel().FindChildInLayoutFile( 'FlairCarousel' ).RemoveAndDeleteChildren();
 		_MakeFlairCarouselPages( elFlairPanal, flairItemIdList );
 
@@ -630,7 +692,6 @@ var playerCard = ( function (){
 
 	var _MakeFlairCarouselPages = function( elFlairPanal, flairItemIdList )
 	{
-		var flairsPerPage = 5;
 		var countFlairItems = flairItemIdList.length;
 		var elFlairCarousel = $.GetContextPanel().FindChildInLayoutFile( 'FlairCarousel' );
 		var elCarouselPage = null;
@@ -664,55 +725,6 @@ var playerCard = ( function (){
 		}
 	};
 
-	var _SetMedals = function()
-	{
-		var medalTypesCount = MedalsAPI.GetAchievementMedalTypesCount();
-
-		for ( var i = 0; i < medalTypesCount; i++ )
-		{
-			var medalType = MedalsAPI.GetMedalTypeByIndex( i );
-			var rank = FriendsListAPI.GetFriendMedalRankByType( _m_xuid, medalType );
-			                                           
-			if ( !rank )
-				return;
-		}
-	};
-
-	  
-	                                                                                                          
-	 
-
-		                                                               
-		                                                      
-		
-		                                                                                                   
-		
-		                                                                                   
-		
-		                                
-		                                 
-		                                                                     
-		                  
-		
-		                                                                                                                  
-		                                                                                                                                               
-		                                                                      
-		 
-			                                                                                                              
-			                              
-			 
-				                                                                   
-				                       
-				                                    
-			 
-		 
-		                                                                                
-
-		                                                                                          
-		                                                                                           
-	 
-	  
-
 	var _ShowXpTooltip = function()
 	{
 		if ( _m_ShowLockedRankSkillGroupState )
@@ -721,7 +733,6 @@ var playerCard = ( function (){
 			return;
 		}
 
-		
 		var ShowTooltip = function()
 		{
 			_m_tooltipDelayHandle = false;
@@ -780,14 +791,13 @@ var playerCard = ( function (){
 		UiToolkitAPI.HideTextTooltip();
 	};
 
-
 	var _UpdateAvatar = function()
 	{
 		_SetAvatar();
 		_SetPlayerBackground();
 		_SetFlairItems();
 		_SetPrimeUpsell();
-		_SetRank()
+		_SetRank();
 	};
 
 	var _ShowHideAdditionalRanks = function()
@@ -811,36 +821,29 @@ var playerCard = ( function (){
 			_SetName();
 		}
 	};
-	
 
 	return {
 		Init					: _Init,
-		ProfileUpdated			: _ProfileUpdated,                 
-		FillOutFriendCard		: _FillOutFriendCard, 
+		ProfileUpdated			: _ProfileUpdated,
+		FillOutFriendCard		: _FillOutFriendCard,
 		UpdateName				: _SetName,
 		UpdateAvatar			: _UpdateAvatar,
 		ShowSkillGroupTooltip	: _ShowSkillGroupTooltip,
 		HideSkillGroupTooltip	: _HideSkillGroupTooltip,
 		ShowXpTooltip			: _ShowXpTooltip,
-		HideXpTooltip: _HideXpTooltip,
-		SetAllSkillGroups: _SetAllSkillGroups,
-		ShowHideAdditionalRanks: _ShowHideAdditionalRanks,
-		FriendsListUpdateName: _FriendsListUpdateName
-		
+		HideXpTooltip			: _HideXpTooltip,
+		SetAllSkillGroups		: _SetAllSkillGroups,
+		ShowHideAdditionalRanks	: _ShowHideAdditionalRanks,
+		FriendsListUpdateName	: _FriendsListUpdateName
 	};
 
 })();
 
-                                                                                                    
-                                            
-                                                                                                    
 (function()
 {
-	
-    if ( $.DbgIsReloadingScript() )
-    {
-                                         
-    }
+	if ( $.DbgIsReloadingScript() )
+	{
+	}
 
 	playerCard.Init();
 	$.RegisterForUnhandledEvent( 'PanoramaComponent_GC_Hello', playerCard.FillOutFriendCard );
@@ -850,5 +853,4 @@ var playerCard = ( function (){
 	$.RegisterForUnhandledEvent( 'PanoramaComponent_MyPersona_PipRankUpdate', playerCard.SetAllSkillGroups );
 	$.RegisterForUnhandledEvent( "PanoramaComponent_Lobby_PlayerUpdated", playerCard.UpdateAvatar );
 	$.RegisterForUnhandledEvent( 'PanoramaComponent_FriendsList_NameChanged', playerCard.FriendsListUpdateName );
-	                                                                                          
 })();

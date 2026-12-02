@@ -33,7 +33,7 @@
                             enable_floorshadow="false"
                             force-no-composition-layer="false">
                         </ItemPreviewPanel>
-                        <Label style="x: 190px;" class="loadout-grid-team_title stratum-bold" text="#loadout_equip_ct" />
+                        <Label style="x: 190px;" class="loadout-grid-team_title stratum-bold-italic" text="#loadout_equip_ct" />
                         <Frame id="id-loadout-row-slots-ct" snippet="row-slots" class="" />
                     </ToggleButton>
                     
@@ -137,7 +137,7 @@
                             enable_floorshadow="false"
                             force-no-composition-layer="false">
                         </ItemPreviewPanel>
-                        <Label style="x: -190px;" class="loadout-grid-team_title stratum-bold" text="#loadout_equip_t" />
+                        <Label style="x: -190px;" class="loadout-grid-team_title stratum-bold-italic" text="#loadout_equip_t" />
                         <Frame id="id-loadout-row-slots-t" snippet="row-slots" class="horizontal-align-right" />
                     </ToggleButton>
                 </Panel>

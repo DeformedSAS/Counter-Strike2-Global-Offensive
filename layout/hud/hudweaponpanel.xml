@@ -42,8 +42,8 @@
         </Panel>
 
         <Panel id="AmmoContent" class="Ammo">
-            <Label id="AmmoTextClip" class="Ammo__Clip stratum-bold-monodigit cl-hud-wash-color" text="10" />
-            <Label id="AmmoTextTotal" class="Ammo__Total stratum-bold-monodigit cl-hud-wash-color" text="20" />
+            <Label id="AmmoTextClip" class="Ammo__Clip stratum-bold-tf cl-hud-wash-color" text="10" />
+            <Label id="AmmoTextTotal" class="Ammo__Total stratum-bold-tf cl-hud-wash-color" text="20" />
             <Panel id="AmmoBurstIcons" class="Ammo__Burst Ammo__Burst--Single cl-hud-wash-color">
                 <Panel class="Ammo__BurstIcon" />
                 <Panel class="Ammo__BurstIcon" />

@@ -27,7 +27,7 @@
                     <Panel id="id-eom-skillgroup__info" class="top-bottom-flow vertical-center">
                         <Panel id="id-eom-skillgroup__wins" class="left-right-flow bottom-margin">
                             <Image class="eom-skillgroup__trophy-icon right-margin vertical-center" textureheight="22" texturewidth="-1" src="file://{images}/icons/ui/trophy.svg" />
-                            <Label id="id-eom-skillgroup__wins-label" class="eom-skillgroup__info-label small right-margin" text="" />
+                            <Label id="id-eom-skillgroup__wins-label" class="eom-skillgroup__info-label small stratum-medium-italic right-margin" text="" />
                             <Label id="id-eom-skillgroup__wins-desc" class="eom-skillgroup__info-label eom-skillgroup__info-label-noglow small" text="" />
                         </Panel>
                         <Panel class="left-right-flow">
@@ -49,10 +49,10 @@
                 </Panel>
                 <Panel class="eom-skillgroup__label-container">
                     <Panel class="left-right-flow">
-                        <Label id="id-eom-skillgroup__current_wins" class="eom-skillgroup__info-label small wincount stratum-medium" text="{s:total-wins}" />
+                        <Label id="id-eom-skillgroup__current_wins" class="eom-skillgroup__info-label small wincount stratum-black" text="{s:total-wins}" />
                         <Label id="id-eom-skillgroup__current_wins_desc" class="eom-skillgroup__info-label small stratum-medium" text="#XP_RankName_Display" />
                     </Panel>
-                    <Label id="id-eom-skillgroup__current__title" class="eom-skillgroup__info-label small stratum-medium hidden" text="#XP_RankName_Display" />
+                    <Label id="id-eom-skillgroup__current__title" class="eom-skillgroup__info-label small stratum-medium-italic hidden" text="#XP_RankName_Display" />
                     <Label id="id-eom-skillgroup__current__label" class="eom-skillgroup__info-label stratum-bold" text="{s:rank-info}" />
                 </Panel>
             </Panel>
@@ -67,11 +67,11 @@
                         <Image class="eom-premier-skillgroup-dash-right" textureheight="82" texturewidth="-1" src="file://{images}/backgrounds/premier-rankup-dash.svg" />
                         <Panel class="eom-premier-skillgroup__label-container">
                             <Panel class="left-right-flow eom-premier-skillgroup__label-wins-container">
-                                <Label class="eom-premier-skillgroup__label-wins stratum-bold" text="{s:total-wins}" />
-                                <Label id="id-eom-skillgroup-premier-wins-desc" class="eom-premier-skillgroup__label-wins-desc stratum-regular" />
+                                <Label class="eom-premier-skillgroup__label-wins stratum-bold-italic" text="{s:total-wins}" />
+                                <Label id="id-eom-skillgroup-premier-wins-desc" class="eom-premier-skillgroup__label-wins-desc stratum-regular-italic" />
                             </Panel>
-                            <Label id="id-eom-skillgroup-premier-points" class="eom-premier-skillgroup__label-points stratum-bold" text="" />
-                            <Label id="id-eom-skillgroup-premier-desc" class="eom-premier-skillgroup__label-rank-desc stratum-regular" html="true" text="{s:premier-desc}" />
+                            <Label id="id-eom-skillgroup-premier-points" class="eom-premier-skillgroup__label-points stratum-bold-italic" text="" />
+                            <Label id="id-eom-skillgroup-premier-desc" class="eom-premier-skillgroup__label-rank-desc stratum-regular-italic" html="true" text="{s:premier-desc}" />
                         </Panel>
                     </Panel>
                 </Panel>

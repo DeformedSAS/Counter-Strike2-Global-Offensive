@@ -35,7 +35,7 @@
                               item="models/player/custom_player/legacy/tm_phoenix.mdl"
                               mouse_rotate="false"
                               enable_floorshadow="true"
-                              hittest="false"> 
+                              hittest="false">
                 <Panel id="id-mainmenu-vanity-hover" hittest="true"/>
             </ItemPreviewPanel>
 
@@ -46,7 +46,7 @@
                               item="models/player/custom_player/legacy/tm_balkan_variantf.mdl"
                               mouse_rotate="false"
                               enable_floorshadow="true"
-                              hittest="false"> 
+                              hittest="false">
                 <Panel id="id-mainmenu-vanity-hover" hittest="true"/>
             </ItemPreviewPanel>
 
@@ -57,7 +57,7 @@
                               item="models/player/custom_player/legacy/tm_professional_varf1.mdl"
                               mouse_rotate="false"
                               enable_floorshadow="true"
-                              hittest="false"> 
+                              hittest="false">
                 <Panel id="id-mainmenu-vanity-hover" hittest="true"/>
             </ItemPreviewPanel>
 
@@ -68,7 +68,7 @@
                               item="models/player/custom_player/legacy/tm_balkan_variantj.mdl"
                               mouse_rotate="false"
                               enable_floorshadow="true"
-                              hittest="false"> 
+                              hittest="false">
                 <Panel id="id-mainmenu-vanity-hover" hittest="true"/>
             </ItemPreviewPanel>
 

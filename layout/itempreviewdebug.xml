@@ -186,25 +186,25 @@
             </Button>
 
 			<Panel id="ItemPreviewInfoText" class="ItemPreviewInfo">
-				<Label id="InfoManifestName" class="fontSize-s fontWeight-light" allowrawtest="true" text="manifest: "/>
-				<Label id="InfoManifestRule" class="fontSize-s fontWeight-light" allowrawtest="true" text="rule: "/>
-				<Label class="fontSize-s fontWeight-light" allowrawtest="true" text=""/>
-				<Label id="InfoItemName" class="fontSize-s fontWeight-light" allowrawtest="true" text="item: "/>
-				<Label id="InfoItemPos" class="fontSize-s fontWeight-light" allowrawtest="true" text="pos: "/>
-				<Label id="InfoItemAng" class="fontSize-s fontWeight-light" allowrawtest="true" text="ang: "/>
-				<Label id="InfoItemEquip" class="fontSize-s fontWeight-light" allowrawtest="true" text="equipped: "/>
-				<Label class="fontSize-s fontWeight-light" allowrawtest="true" text=""/>
-				<Label id="InfoAnimSeq" class="fontSize-s fontWeight-light" allowrawtest="true" text="anim seq (0): "/>
-				<Label id="InfoNumSeqLayers" class="fontSize-s fontWeight-light" allowrawtest="true" text="num seq layers: "/>
-				<Label class="fontSize-s fontWeight-light" allowrawtest="true" text=""/>
-				<Label id="InfoCamPreset" class="fontSize-s fontWeight-light" allowrawtest="true" text="cam preset: "/>
-				<Label id="InfoPivot" class="fontSize-s fontWeight-light" allowrawtest="true" text="pivot: "/>
-				<Label id="InfoCamPos" class="fontSize-s fontWeight-light" allowrawtest="true" text="pos: "/>
-				<Label id="InfoCamAng" class="fontSize-s fontWeight-light" allowrawtest="true" text="ang: "/>
-				<Label class="fontSize-s fontWeight-light" allowrawtest="true" text=""/>
-				<Label id="InfoPaused" class="fontSize-s fontWeight-light" allowrawtest="true" text="paused: "/>
-				<Label class="fontSize-s fontWeight-light" allowrawtest="true" text=""/>
-				<Label id="InfoPlayer" class="fontSize-s fontWeight-light" allowrawtest="true" text="player: "/>
+				<Label id="InfoManifestName" class="fontSize-s fontWeight-light" allowrawtext="true" text="manifest: "/>
+				<Label id="InfoManifestRule" class="fontSize-s fontWeight-light" allowrawtext="true" text="rule: "/>
+				<Label class="fontSize-s fontWeight-light" allowrawtext="true" text=""/>
+				<Label id="InfoItemName" class="fontSize-s fontWeight-light" allowrawtext="true" text="item: "/>
+				<Label id="InfoItemPos" class="fontSize-s fontWeight-light" allowrawtext="true" text="pos: "/>
+				<Label id="InfoItemAng" class="fontSize-s fontWeight-light" allowrawtext="true" text="ang: "/>
+				<Label id="InfoItemEquip" class="fontSize-s fontWeight-light" allowrawtext="true" text="equipped: "/>
+				<Label class="fontSize-s fontWeight-light" allowrawtext="true" text=""/>
+				<Label id="InfoAnimSeq" class="fontSize-s fontWeight-light" allowrawtext="true" text="anim seq (0): "/>
+				<Label id="InfoNumSeqLayers" class="fontSize-s fontWeight-light" allowrawtext="true" text="num seq layers: "/>
+				<Label class="fontSize-s fontWeight-light" allowrawtext="true" text=""/>
+				<Label id="InfoCamPreset" class="fontSize-s fontWeight-light" allowrawtext="true" text="cam preset: "/>
+				<Label id="InfoPivot" class="fontSize-s fontWeight-light" allowrawtext="true" text="pivot: "/>
+				<Label id="InfoCamPos" class="fontSize-s fontWeight-light" allowrawtext="true" text="pos: "/>
+				<Label id="InfoCamAng" class="fontSize-s fontWeight-light" allowrawtext="true" text="ang: "/>
+				<Label class="fontSize-s fontWeight-light" allowrawtext="true" text=""/>
+				<Label id="InfoPaused" class="fontSize-s fontWeight-light" allowrawtext="true" text="paused: "/>
+				<Label class="fontSize-s fontWeight-light" allowrawtext="true" text=""/>
+				<Label id="InfoPlayer" class="fontSize-s fontWeight-light" allowrawtext="true" text="player: "/>
 			</Panel>
 
             <Button class="ItemPreviewDebugButton3" onactivate="UIItemPreviewPanelSceneReload()">
@@ -214,18 +214,6 @@
             <Button class="ItemPreviewDebugButton3" onactivate="UIItemPreviewPanelCloseDebugCamera()">
             	<Label class="fontSize-m fontWeight-medium" allowrawtext="true" text="EXIT"/>
             </Button>
-
-                                                                                  
-            	                                                                                      
-                       
-
-                                                                            
-            	                                                                                
-                       
-
-                                                                                  
-            	                                                                                      
-                       
 
 		</Panel>
 

@@ -33,6 +33,8 @@
     height: 100%;
     opacity: .3;
     background-img-opacity: .4;
+    opacity-mask: url("file://{images}/masks/top-bottom-fade.png");
+	blur: gaussian ( 2,2,1 );
 }
 
                                                                                

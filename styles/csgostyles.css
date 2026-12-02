@@ -205,203 +205,194 @@ Label,TextEntry
 @define stratum2monoFontBold: Stratum2 Bold Monodigit, "Arial Unicode MS";
 Label.MonoNumbersFont,TextEntry.MonoNumbersFont
 {
-	font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
+    font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
 }
 
 .stratum-font
 {
-	font-family: Stratum2, 'Arial Unicode MS';
+    font-family: Stratum2, 'Arial Unicode MS';
 }
 
 .mono-spaced-font
 {
-	font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
+    font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
 }
 
 .mono-spaced-font-bold
 {
-	font-family: Stratum2 Bold Monodigit, 'Arial Unicode MS';
-}
-
-.stratum-regular-monodigit
-{
-	font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
-}
-
-.stratum-bold-monodigit
-{
-	font-family: Stratum2 Bold Monodigit, 'Arial Unicode MS';
+    font-family: Stratum2 Bold Monodigit, 'Arial Unicode MS';
 }
 
 .fontWeight-Bold
 {
-	font-weight: bold;
+    font-weight: bold;
 }
 
 .fontWeight-Medium
 {
-	font-weight: medium;
+    font-weight: medium;
 }
 
 .fontWeight-Normal
 {
-	font-weight: normal;
+    font-weight: normal;
 }
 
 .fontWeight-Light
 {
-	font-weight: lighter;
+    font-weight: lighter;
 }
 
 .stratum-thin
 {
-	font-family: Stratum2 Thin, "Arial Unicode MS";
+    font-family: Stratum2 Thin, "Arial Unicode MS";
 }
 
 .stratum-thin-italic
 {
-	font-family: Stratum2 Thin Italic, "Arial Unicode MS";
+    font-family: Stratum2 Thin Italic, "Arial Unicode MS";
+}
+
+.stratum-thin-condensed
+{
+    font-family: Stratum2 Thin Condensed, "Arial Unicode MS";
 }
 
 .stratum-thin-tf
 {
-	font-family: Stratum2 Thin TF, "Arial Unicode MS";
+    font-family: Stratum2 Thin TF, "Arial Unicode MS";
 }
 
 .stratum-light
 {
-	font-family: Stratum2 Light, "Arial Unicode MS";
+    font-family: Stratum2 Light, "Arial Unicode MS";
 }
 
 .stratum-light-italic
 {
-	font-family: Stratum2 Light Italic, "Arial Unicode MS";
-}
-
-.stratum-light-tf
-{
-	font-family: Stratum2 Light TF, "Arial Unicode MS";
-}
-
-.stratum-regular
-{
-	font-family: Stratum2, "Arial Unicode MS";
-	font-weight: normal;
-}
-
-.stratum-regular-italic
-{
-	font-family: Stratum2, "Arial Unicode MS";
-	font-style: italic;
-	font-weight: normal;
-}
-
-.stratum-regular-tf
-{
-	font-family: Stratum2 TF, "Arial Unicode MS";
-	font-weight: normal;
-}
-
-.stratum-medium
-{
-	font-family: Stratum2 Medium, "Arial Unicode MS";
-}
-
-.stratum-medium-italic
-{
-	font-family: Stratum2 Medium Italic, "Arial Unicode MS";
-}
-
-.stratum-medium-tf
-{
-	font-family: Stratum2 Medium TF, "Arial Unicode MS";
-}
-
-.stratum-bold
-{
-	font-family: Stratum2, "Arial Unicode MS";
-	font-weight: bold;
-}
-
-.stratum-bold-italic
-{
-	font-family: Stratum2, "Arial Unicode MS";
-	font-weight: bold;
-	font-style: italic;
-}
-
-.stratum-bold-tf
-{
-	font-family: Stratum2 Bold TF, "Arial Unicode MS";
-}
-
-.stratum-black
-{
-	font-family: Stratum2 Black, "Arial Unicode MS";
-}
-
-.stratum-black-italic
-{
-	font-family: Stratum2 Black Italic, "Arial Unicode MS";
-}
-
-.stratum-black-tf
-{
-	font-family: Stratum2 Black TF, "Arial Unicode MS";
-}
-
-.stratum-light-mono
-{
-	font-family: Stratum2 Mono Light, "Arial Unicode MS";
-}
-
-.stratum-regular-mono
-{
-	font-family: Stratum2 Mono, "Arial Unicode MS";
-	font-weight: normal;
-}
-
-.stratum-bold-mono
-{
-	font-family: Stratum2 Mono, "Arial Unicode MS";
-	font-weight: bold;
-}
-
-.digitpanel-font
-{
-	font-family: Stratum2 Mono, "Arial Unicode MS";
-	font-weight: bold;
-}
-
-/* stratum2 condensed fonts start */
-
-.stratum-regular-condensed
-{
-    font-family: ST2RGCOND, "Arial Unicode MS";
-    font-weight: normal;
-}
-
-.stratum-bold-condensed
-{
-    font-family: ST2BDCOND, "Arial Unicode MS";
-}
-
-.stratum-black-condensed
-{
-    font-family: ST2BLCOND, "Arial Unicode MS";
+    font-family: Stratum2 Light Italic, "Arial Unicode MS";
 }
 
 .stratum-light-condensed
 {
-    font-family: ST2LTCOND, "Arial Unicode MS";
+    font-family: Stratum2 Light Condensed, "Arial Unicode MS";
+}
+
+.stratum-light-tf
+{
+    font-family: Stratum2 Light TF, "Arial Unicode MS";
+}
+
+.stratum-regular
+{
+    font-family: Stratum2, "Arial Unicode MS";
+    font-weight: normal;
+}
+
+.stratum-regular-italic
+{
+    font-family: Stratum2, "Arial Unicode MS";
+    font-style: italic;
+    font-weight: normal;
+}
+
+.stratum-regular-condensed
+{
+    font-family: Stratum2 Condensed, "Arial Unicode MS";
+    font-weight: normal;
+}
+
+.stratum-regular-tf
+{
+    font-family: Stratum2 TF, "Arial Unicode MS";
+    font-weight: normal;
+}
+
+.stratum-medium
+{
+    font-family: Stratum2 Medium, "Arial Unicode MS";
+}
+
+.stratum-medium-italic
+{
+    font-family: Stratum2 Medium Italic, "Arial Unicode MS";
 }
 
 .stratum-medium-condensed
 {
-    font-family: ST2MDCOND, "Arial Unicode MS";
+    font-family: Stratum2 Medium Condensed, "Arial Unicode MS";
 }
 
-/* stratum2 condensed fonts end */
+.stratum-medium-tf
+{
+    font-family: Stratum2 Medium TF, "Arial Unicode MS";
+}
+
+.stratum-bold
+{
+    font-family: Stratum2, "Arial Unicode MS";
+    font-weight: bold;
+}
+
+.stratum-bold-italic
+{
+    font-family: Stratum2, "Arial Unicode MS";
+    font-weight: bold;
+    font-style: italic;
+}
+
+.stratum-bold-condensed
+{
+    font-family: Stratum2 Bold Condensed, "Arial Unicode MS";
+}
+
+.stratum-bold-tf
+{
+    font-family: Stratum2 Bold TF, "Arial Unicode MS";
+}
+
+.stratum-black
+{
+    font-family: Stratum2 Black, "Arial Unicode MS";
+}
+
+.stratum-black-italic
+{
+    font-family: Stratum2 Black Italic, "Arial Unicode MS";
+}
+
+.stratum-black-condensed
+{
+    font-family: Stratum2 Black Condensed, "Arial Unicode MS";
+}
+
+.stratum-black-tf
+{
+    font-family: Stratum2 Black TF, "Arial Unicode MS";
+}
+
+.stratum-light-mono
+{
+    font-family: Stratum2 Mono Light, "Arial Unicode MS";
+}
+
+.stratum-regular-mono
+{
+    font-family: Stratum2 Mono, "Arial Unicode MS";
+    font-weight: normal;
+}
+
+.stratum-bold-mono
+{
+    font-family: Stratum2 Mono, "Arial Unicode MS";
+    font-weight: bold;
+}
+
+.digitpanel-font
+{
+    font-family: Stratum2 Mono, "Arial Unicode MS";
+    font-weight: bold;
+}
 
 .positiveColor
 {

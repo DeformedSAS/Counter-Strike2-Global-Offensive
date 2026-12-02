@@ -99,7 +99,7 @@
                         </Panel>
                         <Panel class="divider" />
                         <Panel class="card__accolade-container sliding-panel">
-                            <Label class="title stratum-medium" text="{s:accolade-the-title}" />
+                            <Label class="title stratum-medium-italic" text="{s:accolade-the-title}" />
                             <Label class="detail stratum-light-condensed" text="{s:accolade-desc} {s:accolade-value}" />
                         </Panel>
                     </Panel>

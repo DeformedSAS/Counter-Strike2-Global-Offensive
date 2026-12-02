@@ -2,7 +2,7 @@
 
 var EOM_Skillgroup = (function () {
 
-    var _m_pauseBeforeEnd = 1.0;
+    var _m_pauseBeforeEnd = 1.5;
     var _m_cP = $.GetContextPanel();
 
     const DEBUG_SKILLGROUP = false; // standard skillgroup debug
@@ -10,6 +10,39 @@ var EOM_Skillgroup = (function () {
     const DEBUG_RANKDOWN = false;   // rankdown debug (works for both standard skillgroup and premier)
 
     _m_cP.Data().m_retries = 0;
+
+    function _GetSkillgroupEntry(rawData) {
+        if (!rawData || typeof rawData !== 'object')
+            return null;
+
+        if (typeof MockAdapter !== 'undefined' && typeof MockAdapter.GetLocalPlayerXuid === 'function') {
+            var xuid = MockAdapter.GetLocalPlayerXuid();
+            if (xuid && rawData[xuid] && typeof rawData[xuid] === 'object') {
+                return rawData[xuid];
+            }
+        }
+
+        if ('new_rank' in rawData || 'old_rank' in rawData || 'num_wins' in rawData) {
+            return rawData;
+        }
+
+        return null;
+    }
+
+    function _ResetVisualState() {
+        _m_pauseBeforeEnd = 1.5;
+        _m_cP.RemoveClass('eom-skillgroup-show');
+
+        var elEmblem = _m_cP.FindChildInLayoutFile('id-eom-skillgroup-emblem');
+        if (elEmblem) {
+            elEmblem.RemoveClass('uprank-anim');
+        }
+
+        var elNewImage = _m_cP.FindChildInLayoutFile('id-eom-skillgroup-emblem--new__image');
+        if (elNewImage) {
+            elNewImage.SetImage('');
+        }
+    }
 
     var _DisplayMe = function()
     {
@@ -25,6 +58,8 @@ var EOM_Skillgroup = (function () {
                 return false;
             }
         }
+
+        _ResetVisualState();
 
         var oSkillgroupData = MockAdapter.SkillgroupDataJSO( _m_cP );
 
@@ -70,13 +105,22 @@ var EOM_Skillgroup = (function () {
             };
         }
 
-        var compWins = oSkillgroupData[ "num_wins" ];
-        var oldRank = oSkillgroupData[ "old_rank" ];
-        var newRank = oSkillgroupData[ "new_rank" ];
-        var mode = GameStateAPI.GetGameModeInternalName( true );
-        
-        if ( oSkillgroupData && oSkillgroupData["rank_type"] ) {
-            mode = oSkillgroupData["rank_type"];
+        var entry = _GetSkillgroupEntry(oSkillgroupData);
+        if (!entry) {
+            return false;
+        }
+
+        var compWins = Number(entry["num_wins"] || 0);
+        var oldRank = Number(entry["old_rank"] || 0);
+        var newRank = Number(entry["new_rank"] || 0);
+        var currentRank = oldRank < newRank ? newRank : oldRank;
+
+        var mode = (typeof MockAdapter !== 'undefined' && typeof MockAdapter.GetGameModeInternalName === 'function')
+            ? MockAdapter.GetGameModeInternalName( true )
+            : GameStateAPI.GetGameModeInternalName( true );
+
+        if ( entry["rank_type"] ) {
+            mode = entry["rank_type"];
         }
 
         if ( DEBUG_SKILLGROUP ) {
@@ -85,18 +129,11 @@ var EOM_Skillgroup = (function () {
             mode = 'Premier';
         }
 
-        var rating_change = oSkillgroupData["rank_change"] || 0;
+        var rating_change = entry["rank_change"] || 0;
         var rating_mismatch = false;
 
-        if ( !DEBUG_SKILLGROUP && !DEBUG_PREMIER ) {
-            rating_mismatch = (newRank - oldRank != rating_change) && oldRank != 0;
-            if (rating_mismatch) {
-                oldRank = 0;
-            }
-        }
-
         var oData = {
-            currentRank: oldRank,
+            currentRank: currentRank,
             compWins: compWins,
             oldRank: oldRank,
             oldRanklInfo: '',
@@ -112,23 +149,25 @@ var EOM_Skillgroup = (function () {
             model: ''
         };
 
-        var winsNeededForRank = ( DEBUG_SKILLGROUP || DEBUG_PREMIER ) ? 0 : SessionUtil.GetNumWinsNeededForRank( oData.mode );
+        var winsNeededForRank = ( DEBUG_SKILLGROUP || DEBUG_PREMIER || typeof SessionUtil === 'undefined' )
+            ? 0
+            : Number(SessionUtil.GetNumWinsNeededForRank( oData.mode ) || 0);
 
         if ( DEBUG_SKILLGROUP || DEBUG_PREMIER )
         {
             _m_cP.SetDialogVariable( 'eom_mode', 'Competitive' );
         }
-        else
+        else if ( typeof MockAdapter !== 'undefined' && typeof MockAdapter.GetGameModeName === 'function' )
         {
             _m_cP.SetDialogVariable( 'eom_mode', MockAdapter.GetGameModeName( true ) );
         }
 
-        if ( oData.mode === 'survival' && oldRank < 1 )
+        if ( oData.mode === 'survival' && currentRank < 1 )
         {                                                                   
             oData.oldRanklInfo = $.Localize( '#eom-skillgroup-needed-dzgames', _m_cP );
             oData.oldImage = 'file://{images}/icons/skillgroups/dangerzone0.svg';
         }
-        else if ( oldRank < 1 && compWins >= winsNeededForRank )
+        else if ( currentRank < 1 && winsNeededForRank > 0 && compWins >= winsNeededForRank )
         {   
             if (oData.mode === 'Premier') {
                 oData.oldRanklInfo = $.Localize( '#eom-skillgroup-expired', _m_cP );
@@ -138,7 +177,7 @@ var EOM_Skillgroup = (function () {
                 oData.oldImage = 'file://{images}/icons/skillgroups/'+modePrefix+'_expired.svg';
             }
         }
-        else if ( oldRank < 1 )
+        else if ( currentRank < 1 )
         {
             var matchesNeeded = winsNeededForRank - compWins;
             _m_cP.SetDialogVariableInt( 'num_matches', matchesNeeded );
@@ -150,7 +189,7 @@ var EOM_Skillgroup = (function () {
                 oData.oldImage = 'file://{images}/icons/skillgroups/'+modePrefix+'0.svg';
             }
         }
-        else if ( oldRank >= 1 )
+        else if ( currentRank >= 1 )
         {
             if ( oData.mode === 'Premier' )
             {
@@ -163,18 +202,25 @@ var EOM_Skillgroup = (function () {
             else 
             {
                 var modePrefix = ( oData.mode === 'scrimcomp2v2' ) ? 'wingman' : ( ( oData.mode === 'survival' ) ? 'dangerzone' : 'skillgroup' );
+                var displayBaseRank = oldRank >= 1 ? oldRank : currentRank;
+                var displayTargetRank = newRank >= 1 ? newRank : currentRank;
                 
-                oData.oldImage = 'file://{images}/icons/skillgroups/' + modePrefix + oldRank + '.svg';
-                oData.oldRanklInfo = $.Localize( ( oData.mode === 'survival' ) ? '#skillgroup_' + oldRank + 'dangerzone' : '#RankName_' + oldRank );
+                oData.oldImage = 'file://{images}/icons/skillgroups/' + modePrefix + displayBaseRank + '.svg';
+                oData.oldRanklInfo = $.Localize( ( oData.mode === 'survival' ) ? '#skillgroup_' + displayBaseRank + 'dangerzone' : '#RankName_' + displayBaseRank );
                 oData.oldRankDesc = $.Localize( '#eom-skillgroup-name', _m_cP );
 
-                oData.newImage = 'file://{images}/icons/skillgroups/' + modePrefix + newRank + '.svg';
-                oData.newRanklInfo = $.Localize( ( oData.mode === 'survival' ) ? '#skillgroup_' + newRank + 'dangerzone' : '#RankName_' + newRank );
+                oData.newImage = 'file://{images}/icons/skillgroups/' + modePrefix + displayTargetRank + '.svg';
+                oData.newRanklInfo = $.Localize( ( oData.mode === 'survival' ) ? '#skillgroup_' + displayTargetRank + 'dangerzone' : '#RankName_' + displayTargetRank );
 
-                if ( oldRank !== newRank )                               
+                if ( oldRank < newRank )                               
+                {
+                    _m_pauseBeforeEnd = 3.0;
+                    _LoadAndShowRankReveal( oData, false );
+                }
+                else if ( oldRank > newRank && newRank >= 1 )
                 {
                     _m_pauseBeforeEnd = 4.5;
-                    _LoadAndShowRankReveal( oData, (oldRank > newRank) );
+                    _LoadAndShowRankReveal( oData, true );
                 }
             }
         }
@@ -261,7 +307,10 @@ var EOM_Skillgroup = (function () {
                 elEmblem.AddClass( "uprank-anim" );
             }
 
-            _m_cP.FindChildInLayoutFile( "id-eom-skillgroup__current__label" ).text = oData.newRanklInfo;
+            var elLabel = _m_cP.FindChildInLayoutFile( "id-eom-skillgroup__current__label" );
+            if ( elLabel ) {
+                elLabel.text = oData.newRanklInfo;
+            }
 
             if ( bIsRankDown ) 
             {

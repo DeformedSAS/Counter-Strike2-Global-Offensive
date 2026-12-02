@@ -1,359 +1,374 @@
-/* Prettified by Source 2 Viewer 10.0.0.0 - https://valveresourceformat.github.io */
-
 .PopupPanel
 {
-	width: 400px;
-	height: 820px;
+    width: 400px;
+    height: 820px;
 }
+
 .leaderboard-root
 {
-	padding: 12px;
-	padding-top: 44px;
+    padding: 12px;
 }
 
 .leaderboard-navbar Label
 {
-	font-family: Stratum2 'Arial Unicode MS';
-	margin: 0px;
-	color: white;
-	padding: 8px 8px;
-	font-size: 16px;
+    font-family: Stratum2 Condensed, 'Arial Unicode MS';
+    margin: 0px;
+    color: white;
+    padding: 8px 8px;
+    font-size: 16px;
 }
 
 DropDownMenu Label,.leaderboard-header .DropDownChild
 {
-	font-family: Stratum2, 'Arial Unicode MS';
-	font-weight: medium;
-	font-size: 18px;
-	text-overflow: shrink;
+    font-family: Stratum2 Medium Condensed, 'Arial Unicode MS';
+    font-size: 18px;
+    text-overflow: shrink;
 }
 
 DropDownMenu Label.of-interest,.leaderboard-header .DropDownChild.of-interest
 {
-	wash-color: rgb(214, 214, 0);
+    wash-color: rgb(214, 214, 0);
 }
 
 .nav.content-navbar__tabs__dropdown
 {
-	width:150px;
-	margin-left: 10px;
+    width:150px;
+    margin-left: 10px;
 }
 
 #jsToggleSelf Label
 {
-	width: fit-children;
+    width: fit-children;
 }
 
 .leaderboard-header
 {
-	flow-children: down;
+    flow-children: down;
 }
 
 .leaderboard-header .leaderboard-navbar
 {
-	width: 100%;
-	margin-bottom: 12px;
+    width: 100%;
+    margin-bottom: 12px;
 }
 
 .leaderboard-header .leaderboard-navbar Label
 {
-	color: white;
+    color: white;
 }
 
 .leaderboard-header .leaderboard-navbar Label.local-player-relevance
 {
-	wash-color: yellow;
+    wash-color: yellow;
 }
 
 .leaderboard-header .leaderboard-navbar #jsToggleSelf
 {
-	horizontal-align:left;
-	padding-left: 5px;
-	padding-right: 5px;
+    horizontal-align:left;
+    padding-left: 5px;
+    padding-right: 5px;
 }
 
 .leaderboard-header .leaderboard-navbar #jsToggleSelf .TickBox
 {
-	margin: 0px;
-	width: 20px;
-	height: width-percentage(100%);
-	background-size: 20px;
+    margin: 0px;
+    width: 20px;
+    height: width-percentage(100%);
+    background-size: 20px;
 }
 
 .leaderboard-title-bar__label
 {
-	width: 1000px;
-	height: 32px;
-	vertical-align: top;
-	font-size: 22px;
-	font-family: Stratum2, 'Arial Unicode MS';
-	font-weight: medium;
-	text-transform: uppercase;
-	margin-left: 0px;
-	horizontal-align: left;
-	color: white;
-	padding-top: 4px;
-	padding-left: 26px;
-	background-image: url("file://{images}/icons/ui/premier_title_bg.svg");
-	background-size: 100% 100%;
+    width: 1000px;
+    height: 32px;
+    vertical-align: top;
+    font-size: 22px;
+    font-family: Stratum2 Medium Italic, 'Arial Unicode MS';
+    text-transform: uppercase;
+    margin-left: 0px;
+    horizontal-align: left;
+    color: white;
+    padding-top: 4px;
+    padding-left: 26px;
+    background-image: url("s2r://panorama/images/icons/ui/premier_title_bg.vsvg");
+    background-size: 100% 100%;
 }
 
 .leaderboard__contents
 {
-	vertical-align: top;
-	horizontal-align: center;
-	width: 100%;
-	margin-bottom: 10px;
-	flow-children: down;
+    vertical-align: top;
+    horizontal-align: center;
+    width: 100%;
+    margin-bottom: 10px;
+    flow-children: down;
 }
 
 .leaderboard__status
 {
-	vertical-align: center;
-	horizontal-align: center;
-	height: fill-parent-flow( .9 );
+    vertical-align: center;
+    horizontal-align: center;
+    height: fill-parent-flow( .9 );
+}
+
+#id-leaderboard-newseason Label,#id-leaderboard-newseason-friends Label
+{
+    text-align: center;
+}
+
+.lb-status-nodata #id-leaderboard-nodata,.lb-status-newseason #id-leaderboard-newseason,.lb-status-newseason-friends #id-leaderboard-newseason-friends,.lb-status-loading #id-leaderboard-loading,.lb-status-ready #id-leaderboard-list
+{
+    visibility: visible;
 }
 
 .leaderboard__tabs
 {
-	flow-children: right;
+    flow-children: right;
 }
 
 .leaderboard__contents .content-navbar
 {
-	padding: 0px 48px;
+    padding: 0px 48px;
 }
 
 .leaderboard__list
 {
-	width: 100%;
-	flow-children: down;
+    width: 100%;
+    flow-children: down;
 }
 
 .leaderboard__entries-container
 {
-	flow-children: down;
-	overflow: clip scroll;
+    flow-children: down;
+    overflow: clip scroll;
+}
+
+.leaderboard__entries-container VerticalScrollBar
+{
+    margin-right: 4px;
 }
 
 .leaderboard__list__row,.header
 {
-	padding-right: 20px;
+    padding-right: 30px;
 }
 
 .leaderboard__list__row
 {
-	flow-children: right;
-	width: 100%;
-	transition-property: transform, brightness;
-	transition-duration: 0.20s;
-	transition-timing-function: ease-in-out;
+    flow-children: right;
+    width: 100%;
+    transition-property: transform, brightness;
+    transition-duration: 0.20s;
+    transition-timing-function: ease-in-out;
 }
 
 .leaderboard__list__row.header Label
 {
-	horizontal-align: center;
+    horizontal-align: center;
 }
 
 .playmenu--premier__party .leaderboard__list__row:hover:not(.no-hover),.friends .leaderboard__list__row:hover:not(.no-hover)
 {
-	brightness: 2;
-	background-color: #555555;
-	transition-property: transform, brightness;
-	transition-duration: 0.20s;
-	transition-timing-function: ease-in-out;
-	sound: "UIPanorama.sidemenu_rollover";
+    brightness: 2;
+    background-color: #555555;
+    transition-property: transform, brightness;
+    transition-duration: 0.20s;
+    transition-timing-function: ease-in-out;
+    sound: "UIPanorama.sidemenu_rollover";
 }
 
 .leaderboard__list__column
 {
-	width: fill-parent-flow( 6 );
-	height: 30px;
-	margin-right:2px;
+    width: fill-parent-flow( 6 );
+    height: 30px;
+    margin-right:2px;
 }
 
 .background
 {
-	background-color: rgba(0, 0, 0, 0.25);
+    background-color: rgba(0, 0, 0, 0.25);
 }
 
 .local-player.leaderboard__list__row Label
 {
-	color:gold;
+    color:gold;
 }
 
 .leaderboard__list__column.rank
 {
-	width: 70px;
+    width: 70px;
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.rank .leaderboard_cell
 {
-	horizontal-align: right;
+    horizontal-align: right;
 }
 
 .leaderboard__list__column.name
 {
-	flow-children: right;
-	width: fill-parent-flow(1);
+    flow-children: right;
+    width: fill-parent-flow(1);
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.name Label
 {
-	text-align: left;
+    text-align: left;
 }
 
 .leaderboard__list__column.wins
 {
-	width: 50px;
+    width: 50px;
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.wins .leaderboard_cell
 {
-	horizontal-align: right;
+    horizontal-align: right;
 }
 
 .leaderboard__list__column.winrate
 {
-	width: 70px;
+    width: 70px;
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.winrate .leaderboard_cell
 {
-	horizontal-align: right;
+    horizontal-align: right;
 }
 
 .leaderboard__list__column.rankpct
 {
-	width: 50px;
-	visibility: collapse;
+    width: 50px;
+    visibility: collapse;
 }
 
 .friends .leaderboard__list__column.rankpct,.playmenu--premier__party .leaderboard__list__column.rankpct
 {
-	visibility: visible;
+    visibility: visible;
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.rankpct .leaderboard_cell
 {
-	horizontal-align: right;
+    horizontal-align: right;
 }
 
 .leaderboard__list__column.rating
 {
-	width: 80px;
+    width: 80px;
 }
 
 .leaderboard__list__column.rating .rating-root
 {
-	horizontal-align: center;
-	vertical-align: center;
+    horizontal-align: center;
+    vertical-align: center;
 }
 
 .leaderboard__list__column.region
 {
-	width: 30px;
-	visibility: collapse;
+    width: 30px;
+    visibility: collapse;
 }
 
 .leaderboard__list__row:not(.header) .leaderboard__list__column.region Label
 {
-	text-align:left;
-	font-family: Stratum2, 'Arial Unicode MS';
-	font-weight: medium;
-	horizontal-align: center;
-	font-size: 16px;
+    text-align:left;
+    font-family: Stratum2 Medium Condensed, 'Arial Unicode MS';
+    horizontal-align: center;
+    font-size: 16px;
 }
 
 .world .leaderboard__list__column.region,.friends .leaderboard__list__column.region
 {
-	visibility: visible;
+    visibility: visible;
 }
 
 .leaderboard_cell
 {
-	font-size: 14px;
-	padding-right: 4px;
-	padding-left: 4px;
-	font-family: Stratum2, 'Arial Unicode MS';
-	text-align:right;
-	max-height: 14px;
-	text-overflow: ellipsis;
-	vertical-align:center;
+    font-size: 14px;
+    padding-right: 4px;
+    padding-left: 4px;
+    font-family: Stratum2 Regular Monodigit, 'Arial Unicode MS';
+    text-align:right;
+    max-height: 14px;
+    text-overflow: ellipsis;
+    vertical-align:center;
 }
 
 .header .leaderboard_cell
 {
-	font-size: 18px;
-	padding-left: 0px;
-	horizontal-align: center;
-	font-family: Stratum2, 'Arial Unicode MS';
-	text-overflow: shrink;
+    font-size: 18px;
+    padding-left: 0px;
+    horizontal-align: center;
+    font-family: Stratum2 Condensed, 'Arial Unicode MS';
+    text-overflow: shrink;
 }
 
 .leaderboard_cell.faded
 {
-	opacity: .5;
+    opacity: .5;
 }
 
-.leaderboard__status.hidden,.leaderboard__list.hidden,#id-leaderboard-navbar.hidden
+.leaderboard__status
 {
-	visibility: collapse;
-	opacity: 0;
+    visibility: collapse;
+}
+
+#id-leaderboard-navbar.hidden
+{
+    visibility: collapse;
+    opacity: 0;
 }
 
 .leaderboard__name-entry
 {
-	flow-children: right;
-	padding-left: 8px;
-	vertical-align: center;
+    flow-children: right;
+    padding-left: 8px;
+    vertical-align: center;
 }
 
 #leaderboard-entry-name
 {
-	width: 300px;
-	text-overflow: shrink;
-	height: 24px;
+    width: 300px;
+    text-overflow: shrink;
+    height: 24px;
 }
 
 .leaderboard__name-entry__avatar
 {
-	width: 24px;
-	height: 24px;
+    width: 24px;
+    height: 24px;
 }
 
 #jsHonorIcon
 {
-	width: 16px;
-	height: width-percentage(100%);
-	vertical-align: center;
-	margin-left:4px;
+    width: 16px;
+    height: width-percentage(100%);
+    vertical-align: center;
+    margin-left:4px;
 }
 
 #lbNameButton
 {
-	margin: 0px;
-	margin-top: -36px;
-	visibility: collapse;
-	vertical-align: top;
+    margin: 0px;
+    z-index: 2;
+    transform: translateY(4px);
+    visibility: collapse;
+    vertical-align: top;
 }
 
 #lbNameButton Label
 {
-	text-transform: none;
-	font-size: 18px;
-	margin: 5px;
-	font-weight: medium;
-	letter-spacing: 0px;
+    text-transform: none;
+    font-size: 14px;
+    margin: 5px;
+    font-weight: medium;
+    letter-spacing: 0px;
 }
 
 #lbNameButton.submitted
 {
-	wash-color: rgb(214, 214, 0);
+    wash-color: rgb(214, 214, 0);
 }
 
 #lbNameButton.approved
 {
-	wash-color: white;
+    wash-color: white;
 }
-
