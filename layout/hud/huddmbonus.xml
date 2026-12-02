@@ -14,14 +14,14 @@
                 <Panel class="pie">
                     <Panel class="circle-background" />
                     <Panel class="circle" id="TimerBar" />
-                    <Label class="bonuspanel-timer-text stratum-bold" text="#Panorama_DMBonusPanel_Timer" />
+                    <Label class="bonuspanel-timer-text stratum-bold-mono" text="#Panorama_DMBonusPanel_Timer" />
                 </Panel>
-                <Label class="bonuspanel-points stratum-bold" id="Points" text="#Panorama_DMBonusPanel_KillAward_Points" />
+                <Label class="bonuspanel-points stratum-bold-italic" id="Points" text="#Panorama_DMBonusPanel_KillAward_Points" />
             </Panel>
             <Panel class="bonuspanel-info">
                 <Panel class="bonuspanel-title">
-                    <Label class="bonuspanel-title-text stratum-medium" text="#Panorama_DMBonusPanel_Title" />
-                    <Label class="bonuspanel-title-weapon stratum-medium" text="#Panorama_DMBonusPanel_Weapon" />
+                    <Label class="bonuspanel-title-text stratum-medium-italic" text="#Panorama_DMBonusPanel_Title" />
+                    <Label class="bonuspanel-title-weapon stratum-medium-italic" text="#Panorama_DMBonusPanel_Weapon" />
                 </Panel>
                 <Panel class="bonuspanel-subinfo">
                     <Panel class="bonuspanel-icon-container">
