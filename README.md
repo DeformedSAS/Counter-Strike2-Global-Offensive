@@ -15,9 +15,6 @@
 
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7fe44da2-dffc-434f-95c0-2967ed397f40" />
 
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c77464b0-ca0e-41c0-8d57-f4f3eacdf7ef" />
-
-
 # HUD
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/1acea942-27e9-4c7c-a50e-0f4d926aa2f1" />
 
