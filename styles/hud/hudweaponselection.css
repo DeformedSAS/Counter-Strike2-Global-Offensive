@@ -17,8 +17,10 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
 
 .weapon-selection
 {
-    height:fill-parent-flow(1.0);
+    height:100%;
     width:100%;
+    flow-children:none; 
+    overflow:noclip;
     horizontal-align:right;
     vertical-align:bottom;
 }
@@ -33,6 +35,9 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     flow-children:up;
     horizontal-align:right;
     vertical-align:bottom;
+    height:100%; 
+    width:100%;
+    overflow:noclip;
 }
 
 .weapon-selection--animation-enable .weapon-selection-item,.weapon-selection--animation-enable .weapon-row-number
@@ -64,7 +69,7 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     opacity: 1;
 }
 
-.weapon-selection--animation-enable.weapon-selection--fade.weapon-row,.weapon-selection--animation-enable.weapon-selection--fade .weapon-row-number
+.weapon-selection--animation-enable.weapon-selection--fade .weapon-selection-item,.weapon-selection--animation-enable.weapon-selection--fade .weapon-row-number
 {
     transition-property: opacity;
     transition-duration: 0.1s;
@@ -83,6 +88,7 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     margin-left: -400px;
 }
 
+.weapon-selection--animation-enable .weapon-selection-item,
 .weapon-row--anim .weapon-selection-item
 {
     transition-property: position,transform,opacity;
@@ -305,17 +311,16 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
 {
     margin-right:10px;
     padding:7px;
-    transform: scale3d(0.7,0.7,1);
+    transform: scale3d(-0.7,0.7,1);
     wash-color: hsv-transform(color-hud-0, WEAPONSELECTION_UNSELECTED_HSV_TRANSFORM);
     opacity:0.8;
     horizontal-align:center;
-    transform-origin: 100% 50%;
+    transform-origin: 50% 50%;
     height: 61.5px;
 }
 
 .gear-slot--0 .weapon-selection-item-icon-main,.gear-slot--1 .weapon-selection-item-icon-main,.gear-slot--2 .weapon-selection-item-icon-main
 {
-    pre-transform-scale2d: -1, 1;
 }
 
 .weapon-selection--armsrace .gear-slot--0 .weapon-selection-item-icon-main,.weapon-selection--armsrace .gear-slot--1 .weapon-selection-item-icon-main
@@ -325,7 +330,7 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
 
 .gear-slot--3 .weapon-selection-item-icon-main,.gear-slot--4 .weapon-selection-item-icon-main
 {
-    transform: scale3d(0.7,0.7,1) translateY(6px);
+    transform: scale3d(-0.7,0.7,1) translateY(6px);
 }
 
 .csgo-hud__color-0.HUD--team--ct .hud-colorize-wash--hsv
@@ -435,13 +440,13 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     -s2-mix-blend-mode: normal;
     transition-property: brightness, transform;
     transition-duration: .2s;
-    transform: scale3d(0.9,0.9,1);
+    transform: scale3d(-0.9,0.9,1);
 }
 
 
 .gear-slot--3 .weapon-selection-item--selected .weapon-selection-item-icon-main,.gear-slot--4 .weapon-selection-item--selected .weapon-selection-item-icon-main
 {
-    transform: scale3d(0.9,0.9,1) translateY(6px);
+    transform: scale3d(-0.9,0.9,1) translateY(6px);
 }
 
 .weapon-selection-item--selected.weapon-selection-item--rarity-0 .weapon-selection-item-icon-main
@@ -625,9 +630,16 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
 .weapon-row
 {
     horizontal-align: right;
-    width: 300px;
+    width: 500px;
     opacity: 1;
     margin-right: 6px;
+}
+
+.weapon-selection--animation-enable .weapon-row
+{
+    transition-property: position,opacity;
+    transition-duration: 0.2s;
+    transition-timing-function: ease-in-out;
 }
 
 .weapon-row.weapon-row--active
@@ -660,11 +672,11 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     animation-iteration-count: 8;
 }
 
-@define objective-container-position-4: -225px;
+@define objective-container-position-4: -240px; /* fix: was -225px */
 @define grenade-bg-pip-width-4: 48px;
-@define objective-container-position-3: -170px;
+@define objective-container-position-3: -185px; /* fix: was -170px */
 @define grenade-bg-pip-width-3: 52px;
-@define objective-container-position-5: -255px;
+@define objective-container-position-5: -270px; /* fix: was -255px */
 @define grenade-bg-pip-width-5: 44px;
 .weapon-selection-list__always-on-container
 {
@@ -930,6 +942,7 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
 {
     horizontal-align:right;
     width:100%;
+    overflow:noclip; 
 }
 
 .weapon-row-horiz-container-inner
@@ -938,6 +951,7 @@ CSGOHudWeaponSelection Label,CSGOWeaponSelectionView Label
     horizontal-align:right;
     width:100%;
     margin-right: 10px;
+    overflow:noclip; 
 }
 
 .weapon-selection-classic

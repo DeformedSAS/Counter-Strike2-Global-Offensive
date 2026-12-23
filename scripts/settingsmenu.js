@@ -17,6 +17,10 @@ var SettingsMenu = ( function () {
 			xml: 'settings_steaminput',                                                                      
 			radioid: "ControllerRadio"
 		},
+		ExperimentalSettings: {
+			xml: 'settings_experimental',                                                                      
+			radioid: "ExperimentalRadio"
+		},
 		GameSettings: {
 			xml: "settings_game",
 			radioid: "GameRadio"

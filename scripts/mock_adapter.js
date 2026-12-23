@@ -388,103 +388,86 @@ function FindMockTable ( key )
 		return PlayerModels[ team ][ Math.floor( Math.random() * PlayerModels[ team ].length ) ];
 	}
 
-	function _GetRandomAccolades ()
-	{
-		function _GetRandomAccoladeTitle ()
-		{
-			var titles = [
-				"kills",
-				"damage",
-				"adr",
-				"mvps",
-				"assists",
-				"hsp",
-				"3k",
-				"4k",
-				"5k",
-				"headshotkills",
-				"killreward",
-				"utilitydamage",
-				"enemiesflashed",
-				"objective",
-				"worth",
-				"score",
-				"livetime",
-				"deaths",
-				"nopurchasewins",
-				"clutchkills",
-				"footsteps",           
-				"pistolkills",
-				"firstkills",
-				"sniperkills",
-				"roundssurvived",
-				"chickenskilled",
-				"killswhileblind",
-				"bombcarrierkills",
-				"burndamage",
-				"cashspent",
-				"uniqueweaponkills",
-
-				"gimme_01",
-				"gimme_02",
-				"gimme_03",
-				"gimme_04",
-				"gimme_05",
-				"gimme_06",
-			];
-
-			return titles[ Math.floor( Math.random() * titles.length ) ];
-		}
-
-		function _GetRandomAccolade ( xuid )
-		{
-			var name = _GetRandomAccoladeTitle();
-			var pos = name.includes( "gimme_" ) ? 1 : 1 + Math.floor( Math.random() * 2 );
-
-			var accolade = {
-				accolade: name,
-				value: Math.floor( Math.random() * 1000 ),
-				xuid: xuid,
-				position: pos
-			}
-
-			return accolade;
-		}
-
-
-
-		var oAccolades =
-		{
-			titles:
-				[
-					_GetRandomAccolade( 1 ),
-					_GetRandomAccolade( 3 ),
-					_GetRandomAccolade( 5 ),
-					_GetRandomAccolade( 7 ),
-					_GetRandomAccolade( 9 ),
-
-					_GetRandomAccolade( 2 ),
-					_GetRandomAccolade( 4 ),
-					_GetRandomAccolade( 6 ),
-					_GetRandomAccolade( 8 ),
-					_GetRandomAccolade( 10 ),
-
-					_GetRandomAccolade( 11 ),
-					_GetRandomAccolade( 13 ),
-					_GetRandomAccolade( 15 ),
-					_GetRandomAccolade( 17 ),
-					_GetRandomAccolade( 19 ),
-
-					_GetRandomAccolade( 12 ),
-					_GetRandomAccolade( 14 ),
-					_GetRandomAccolade( 16 ),
-					_GetRandomAccolade( 18 ),
-					_GetRandomAccolade( 20 ),
-				]
-		}
-
-		return oAccolades;
-	}
+    function _GetRandomAccolades() {
+        function _GetRandomAccoladeTitle() {
+            const titles = [
+                "kills",
+                "damage",
+                "adr",
+                "mvps",
+                "assists",
+                "hsp",
+                "3k",
+                "4k",
+                "5k",
+                "headshotkills",
+                "killreward",
+                "utilitydamage",
+                "enemiesflashed",
+                "objective",
+                "worth",
+                "score",
+                "livetime",
+                "deaths",
+                "nopurchasewins",
+                "clutchkills",
+                "footsteps",
+                "pistolkills",
+                "firstkills",
+                "sniperkills",
+                "roundssurvived",
+                "chickenskilled",
+                "killswhileblind",
+                "bombcarrierkills",
+                "burndamage",
+                "cashspent",
+                "uniqueweaponkills",
+                "gimme_01",
+                "gimme_02",
+                "gimme_03",
+                "gimme_04",
+                "gimme_05",
+                "gimme_06",
+            ];
+            return titles[Math.floor(Math.random() * titles.length)];
+        }
+        function _GetRandomAccolade(xuid) {
+            const name = _GetRandomAccoladeTitle();
+            const pos = name.includes("gimme_") ? 1 : 1 + Math.floor(Math.random() * 2);
+            const accolade = {
+                accolade: name,
+                value: Math.floor(Math.random() * 1000),
+                xuid: xuid,
+                position: pos
+            };
+            return accolade;
+        }
+        const oAccolades = {
+            titles: [
+                _GetRandomAccolade(1),
+                _GetRandomAccolade(3),
+                _GetRandomAccolade(5),
+                _GetRandomAccolade(7),
+                _GetRandomAccolade(9),
+                _GetRandomAccolade(2),
+                _GetRandomAccolade(4),
+                _GetRandomAccolade(6),
+                _GetRandomAccolade(8),
+                _GetRandomAccolade(10),
+                _GetRandomAccolade(11),
+                _GetRandomAccolade(13),
+                _GetRandomAccolade(15),
+                _GetRandomAccolade(17),
+                _GetRandomAccolade(19),
+                _GetRandomAccolade(12),
+                _GetRandomAccolade(14),
+                _GetRandomAccolade(16),
+                _GetRandomAccolade(18),
+                _GetRandomAccolade(20),
+            ]
+        };
+        return oAccolades;
+    }
 
 	function _InternalGetFauxItemId ( defid, paintid )
 	{

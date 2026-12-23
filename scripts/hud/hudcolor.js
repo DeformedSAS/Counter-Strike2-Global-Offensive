@@ -30,11 +30,11 @@ function _UpdateHUD()
         elRoot.SetHasClass('hud-team-t', teamname == "TERRORIST")
 		if (teamname == "TERRORIST")
 		{
-			$( "#TeamLogoHud" ).SetImage( "file://{images}/hud/killbar/t_killbar.png" );
+			//$( "#TeamLogoHud" ).SetImage( "file://{images}/hud/killbar/t_killbar.png" );
 		}
 		else if (teamname == "CT")
 		{
-			$( "#TeamLogoHud" ).SetImage( "file://{images}/hud/killbar/ct_killbar.png" );
+			//$( "#TeamLogoHud" ).SetImage( "file://{images}/hud/killbar/ct_killbar.png" );
 		}
     }
 

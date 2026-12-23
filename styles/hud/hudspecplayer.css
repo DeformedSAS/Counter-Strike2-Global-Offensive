@@ -553,3 +553,44 @@
     text-overflow: shrink;
     white-space: nowrap;
 }
+
+.HudSpecplayerParentContainer
+{
+	margin-bottom: 0px;
+}
+
+#ServerSponserLogosContainer
+{
+	height: 0px;
+	visibility: collapse;
+}
+
+.HudSpecplayer__key-hints
+{
+	width: fit-children;
+	height: 16px;
+	horizontal-align: center;
+	vertical-align: bottom;
+	flow-children: right;
+	overflow: noclip;
+	visibility: visible;
+}
+
+.HudSpecplayer__key-hints-text
+{
+	width: fit-children;
+	font-size: 11px;
+	color: rgb(212, 212, 212);
+	text-shadow: 1px 1px 1px 2.0 black;
+	vertical-align: center;
+	margin: 0px 4px;
+	margin-top: 0px;
+	padding-left: 0px;
+}
+
+#HudSpecplayer__Stats,
+.HudSpecplayer__Stats_DamageTaken,
+.HudSpecplayerContainer
+{
+	visibility: collapse;
+}

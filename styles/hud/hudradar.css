@@ -818,3 +818,26 @@ CSGOHudRadar Label
     transform-origin: 50% 50% parent-relative;
     overflow: noclip;
 }
+.radar-blur
+{
+    width: 100%;
+    height: 100%;
+    horizontal-align: center;
+    vertical-align: center;
+    background-color: hud-blur-bg-color;
+}
+
+.radar-blur--round
+{
+    width: Radar_VisSize_Round;
+    height: Radar_VisSize_Round;
+    border-radius: 50% / 50%;
+		always-cache-composition-layer: true;
+	overflow: clip;
+}
+
+.radar-blur--square
+{
+    width: Radar_WithBorderSize_Square;
+    height: Radar_WithBorderSize_Square;
+}

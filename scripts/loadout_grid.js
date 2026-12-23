@@ -11,6 +11,17 @@ var LoadoutGrid = ( function() {
     let m_dragItemId = '';
     let m_filterItemId = '';
     let m_updatedFromShowItemInLoadout = false;
+    let m_initialized = false;
+    let m_tileScanActive = false;
+    let m_refreshPending = false;
+
+    const m_arrMovableWeaponSlots = [
+        'melee', 'c4',
+        'secondary1', 'secondary2', 'secondary3', 'secondary4', 'secondary5',
+        'smg0', 'smg1', 'smg2', 'smg3', 'smg4', 'smg5',
+        'rifle0', 'rifle1', 'rifle2', 'rifle3', 'rifle4', 'rifle5',
+        'heavy0', 'heavy1', 'heavy2', 'heavy3', 'heavy4', 'heavy5',
+    ];
 
     let m_currentCharId = { t: '', ct: '', noteam: '' };
     let m_currentCharGlovesId = { t: '', ct: '', noteam: '' };
@@ -36,88 +47,69 @@ var LoadoutGrid = ( function() {
     ];
 
     function OnReadyForDisplay() {
-        if (!m_hasRunFirstTime) {
-            m_hasRunFirstTime = true;
-            Init();
-        } else {
-            FillOutRowItems('ct');
-            FillOutRowItems('t');
-            UpdateGridFilterIcons();
-            UpdateGridShuffleIcons();
-            UpdateItemList();
-            UpdateCharModel('ct');
-            UpdateCharModel('t');
-            FillOutGridItems('ct');
-            FillOutGridItems('t');
-            m_updatedFromShowItemInLoadout = true;
-        }
+        if (!m_initialized && !Init())
+            return;
+
+        RequestRefresh();
+        StartTileScan();
 
         if (!m_inventoryUpdatedHandler) {
             m_inventoryUpdatedHandler = $.RegisterForUnhandledEvent('PanoramaComponent_MyPersona_InventoryUpdated', OnMyPersonaInventoryUpdated);
         }
-        
+
         if (!m_equipSlotChangedHandler) {
             m_equipSlotChangedHandler = $.RegisterForUnhandledEvent('PanoramaComponent_Inventory_PlayerEquipSlotChanged', OnPlayerEquipSlotChanged);
         }
     }
+    function RequestRefresh() {
+        if (m_refreshPending) return;
+        m_refreshPending = true;
+        $.Schedule(0.2, DoRefresh);
+    }
 
-    function OnMyPersonaInventoryUpdated() {
-        UpdateItemList();
+    function DoRefresh() {
+        if (m_dragItemId && m_elDragSource && m_elDragSource.IsValid()) {
+            $.Schedule(0.05, DoRefresh);
+            return;
+        }
+        m_refreshPending = false;
         FillOutRowItems('ct');
         FillOutRowItems('t');
         FillOutGridItems('ct');
         FillOutGridItems('t');
+        UpdateItemList();
+        UpdateGridFilterIcons();
+        UpdateGridShuffleIcons();
+        UpdateCharModel('ct');
+        UpdateCharModel('t');
+    }
+
+    function OnMyPersonaInventoryUpdated() {
+        RequestRefresh();
     }
 
     function OnPlayerEquipSlotChanged(pos, subslot, oldItemId, newItemId) {
         if (oldItemId == newItemId)
             return;
 
-        let slot = InventoryAPI.GetSlot(newItemId);
-        if (!slot && oldItemId) {
-            slot = InventoryAPI.GetSlot(oldItemId);
+        if (m_filterItemId && m_filterItemId === oldItemId && newItemId && newItemId !== '0') {
+            m_filterItemId = newItemId;
         }
-        
-        if (m_filterItemId === oldItemId || (slot && m_filterItemId && InventoryAPI.GetSlot(m_filterItemId) === slot)) {
-            if (newItemId && newItemId !== '0') {
-                m_filterItemId = newItemId;
+
+        if (newItemId && newItemId !== '0') {
+            let slot = InventoryAPI.GetSlot(newItemId);
+            if (IsWeaponSlot(slot)) {
+                m_currentCharWeaponId['ct'] = newItemId;
+                m_currentCharWeaponId['t'] = newItemId;
             }
         }
 
-        FillOutRowItems('ct');
-        FillOutRowItems('t');
-        FillOutGridItems('ct');
-        FillOutGridItems('t');
-        
-        let targetTeam = m_selectedTeam;
-        if (slot) {
-            if (LoadoutAPI.GetItemID('ct', slot) === newItemId || LoadoutAPI.GetItemID('ct', slot) === '0') {
-                targetTeam = 'ct';
-            } else if (LoadoutAPI.GetItemID('t', slot) === newItemId || LoadoutAPI.GetItemID('t', slot) === '0') {
-                targetTeam = 't';
-            }
-        }
-
-        if (slot === 'customplayer') {
-            m_currentCharId[targetTeam] = '';
-            UpdateCharModel(targetTeam);
-        } else if (slot === 'clothing_hands') {
-            m_currentCharGlovesId['ct'] = '';
-            m_currentCharGlovesId['t'] = '';
-            UpdateCharModel('ct');
-            UpdateCharModel('t');
-        } else {
-            let validWeaponPrefixes = ['melee', 'secondary', 'smg', 'rifle', 'heavy', 'c4', 'equipment'];
-            let isWeapon = slot && validWeaponPrefixes.some(prefix => slot.startsWith(prefix));
-
-            if (isWeapon || (!newItemId || newItemId === '0')) {
-                m_currentCharWeaponId[targetTeam] = '';
-                UpdateCharModel(targetTeam, newItemId);
-            }
-        }
+        RequestRefresh();
     }
 
     function OnUnreadyForDisplay() {
+        StopTileScan();
+        UpdateDragHighlight('');
         if (m_inventoryUpdatedHandler) {
             $.UnregisterForUnhandledEvent('PanoramaComponent_MyPersona_InventoryUpdated', m_inventoryUpdatedHandler);
             m_inventoryUpdatedHandler = null;
@@ -132,20 +124,29 @@ var LoadoutGrid = ( function() {
     }
 
     function Init() {
-        UpdateCharModel('ct');
-        UpdateCharModel('t');
+        if (m_initialized) return true;
+
+        let elCt = $.GetContextPanel().FindChildInLayoutFile('id-loadout-grid-section-ct');
+        let elT = $.GetContextPanel().FindChildInLayoutFile('id-loadout-grid-section-t');
+        let elItemList = $.GetContextPanel().FindChildInLayoutFile('id-loadout-item-list');
+        if (!elCt || !elT || !elItemList) return false;
+        m_initialized = true;
+
         SetUpTeamSelectBtns();
         InitSortDropDown();
-        UpdateGridShuffleIcons();
-        $.DispatchEvent("Activated", $.GetContextPanel().FindChildInLayoutFile('id-loadout-select-team-btn-t'), "mouse");
-        $.DispatchEvent("Activated", $.GetContextPanel().FindChildInLayoutFile('id-loadout-select-team-btn-ct'), "mouse");
-        let elItemList = $('#id-loadout-item-list');
-        if (elItemList) {
-            elItemList.SetAttributeInt('DragScrollSpeedHorizontal', 0);
-            elItemList.SetAttributeInt('DragScrollSpeedVertical', 0);
-        }
+        elItemList.SetAttributeInt('DragScrollSpeedHorizontal', 0);
+        elItemList.SetAttributeInt('DragScrollSpeedVertical', 0);
         RegisterGridItemEvents('ct');
         RegisterGridItemEvents('t');
+        UpdateDragHighlight('');
+
+        FillOutGridItems('t');
+        FillOutRowItems('t');
+        m_selectedTeam = 't';
+        ChangeSelectedTeamOverride('ct');
+        let elBtn = elCt.FindChildInLayoutFile('id-loadout-select-team-btn-ct');
+        if (elBtn) elBtn.checked = true;
+        return true;
     }
 
     function ChangeSelectedTeamOverride(team) {
@@ -646,12 +647,42 @@ var LoadoutGrid = ( function() {
     }
 
     function OnItemTileLoaded(elItemTile) {
+        if (!elItemTile || typeof elItemTile.IsValid !== 'function' || !elItemTile.IsValid()) return;
+        if (elItemTile.Data().dragReady) return;
+        elItemTile.Data().dragReady = true;
         elItemTile.SetDraggable(true);
         $.RegisterEventHandler('DragStart', elItemTile, (el, drag) => {
-            $.DispatchEvent('CSGOInventoryHideTooltip');
+            try { UiToolkitAPI.HideTextTooltip(); } catch (e) {}
+            UiToolkitAPI.HideCustomLayoutTooltip('JsLoadoutItemTooltip');
             OnDragStart(elItemTile, drag, elItemTile.GetAttributeString('itemid', '0'), false);
         });
         $.RegisterEventHandler('DragEnd', elItemTile, (el, img) => OnDragEnd(img));
+    }
+
+    function ScanItemTiles() {
+        let elItemList = $('#id-loadout-item-list');
+        if (!elItemList || !elItemList.IsValid()) return;
+        elItemList.Children().forEach(el => {
+            if (el && el.IsValid() && el.GetAttributeString('itemid', '') !== '') {
+                OnItemTileLoaded(el);
+            }
+        });
+    }
+
+    function TileScanLoop() {
+        if (!m_tileScanActive) return;
+        ScanItemTiles();
+        $.Schedule(0.25, TileScanLoop);
+    }
+
+    function StartTileScan() {
+        if (m_tileScanActive) return;
+        m_tileScanActive = true;
+        TileScanLoop();
+    }
+
+    function StopTileScan() {
+        m_tileScanActive = false;
     }
 
     function ShowLoadoutForItem(itemId) {
@@ -854,7 +885,6 @@ function OpenContextMenu( elPanel )
     let id = elPanel.Data().itemid || elPanel.GetAttributeString( 'itemid', '' );
     if ( !id ) return;
 
-    // dont pass restricted shit, shows up all options in the context menu, has issues, doesn't always work for some context buttons. always works for delete item and inspect.
     let params = 'itemid=' + id + '&populatefiltertext=(not found)';
 
     let contextMenuPanel = UiToolkitAPI.ShowCustomLayoutContextMenuParameters(
@@ -876,6 +906,37 @@ function OpenContextMenu( elPanel )
         $.RegisterEventHandler('DragDrop', elPanel, (id, img) => OnDragDrop(elPanel, img));
     }
 
+    function UpdateDragHighlight(itemId) {
+        ['ct', 't'].forEach(team => {
+            let elSection = $.GetContextPanel().FindChildInLayoutFile('id-loadout-grid-section-' + team);
+            if (!elSection) return;
+            let dragging = !!itemId && team === m_selectedTeam;
+
+            let elGrid = elSection.FindChildInLayoutFile('id-loadout-grid-slots-' + team);
+            if (elGrid) {
+                elGrid.Children().forEach(column => {
+                    column.Children().forEach(panel => {
+                        let slot = panel.GetAttributeString('data-slot', '');
+                        if (slot) panel.SetHasClass('loadout-valid-target', dragging && CanEquip(team, itemId, slot));
+                    });
+                });
+            }
+
+            let bAgentItem = false;
+            let elRow = elSection.FindChildInLayoutFile('id-loadout-row-slots-' + team);
+            if (elRow) {
+                elRow.Children().forEach(panel => {
+                    let slot = panel.GetAttributeString('data-slot', '');
+                    let valid = dragging && CanEquip(OverrideTeam(team, slot), itemId, slot);
+                    panel.SetHasClass('loadout-valid-target', valid);
+                    bAgentItem = bAgentItem || valid;
+                });
+            }
+            let elBtn = elSection.FindChildInLayoutFile('id-loadout-select-team-btn-' + team);
+            if (elBtn) elBtn.SetHasClass('loadout-valid-target', bAgentItem);
+        });
+    }
+
     function OnDragStart(elDragSource, drag, itemid, bShuffle) {
         let elDragImage = $.CreatePanel('ItemImage', $.GetContextPanel(), '', { class: 'loadout-drag-icon', textureheight: '128', texturewidth: '128' });
         UiToolkitAPI.HideCustomLayoutTooltip('JsLoadoutItemTooltip');
@@ -886,14 +947,17 @@ function OpenContextMenu( elPanel )
         m_elDragSource = elDragSource;
         m_elDragSource.AddClass('dragged-away');
         m_dragItemId = itemid;
+        UpdateDragHighlight(itemid);
         $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_pickup', 'MOUSE');
     }
 
     function OnDragEnd(elDragImage) {
         elDragImage.DeleteAsync(0.1);
         elDragImage.AddClass('drag-end');
-        if (m_elDragSource) m_elDragSource.RemoveClass('dragged-away');
+        if (m_elDragSource && m_elDragSource.IsValid()) m_elDragSource.RemoveClass('dragged-away');
+        m_elDragSource = null;
         m_dragItemId = '';
+        UpdateDragHighlight('');
         let elItemList = $('#id-loadout-item-list');
         if (elItemList) {
             elItemList.hittest = true;
@@ -901,39 +965,87 @@ function OpenContextMenu( elPanel )
         }
     }
 
+    function IsWeaponSlot(slot) {
+        return !!slot && ['melee', 'secondary', 'smg', 'rifle', 'heavy', 'c4', 'equipment'].some(prefix => slot.startsWith(prefix));
+    }
+
+    function GetCategory(slot) {
+        let category = slot.replace(/[0-9]+$/, '');
+        return category === 'clothing_hands' ? 'clothing' : category;
+    }
+
+    function IsStartingPistol(itemId) {
+        return ['weapon_glock', 'weapon_hkp2000', 'weapon_usp_silencer'].includes(InventoryAPI.GetItemDefinitionName(itemId));
+    }
+
+    function CanEquip(team, itemId, targetSlot) {
+        if (!itemId || itemId === '0' || !InventoryAPI.IsValidItemID(itemId)) return false;
+
+        let itemSlot = InventoryAPI.GetSlot(itemId);
+        if (!itemSlot) return false;
+
+        if (team !== 'noteam' && typeof ItemInfo.IsItemAnyTeam === 'function' && !ItemInfo.IsItemAnyTeam(itemId)) {
+            if (team === 'ct' && !ItemInfo.IsItemCt(itemId)) return false;
+            if (team === 't' && !ItemInfo.IsItemT(itemId)) return false;
+        }
+
+        let from = GetCategory(itemSlot);
+        let to = GetCategory(targetSlot);
+
+        if (from === 'secondary' || to === 'secondary')
+            return from === to && IsStartingPistol(itemId) === (targetSlot === 'secondary0');
+        if (to === 'smg') return from === 'smg' || from === 'heavy';
+        return from === to;
+    }
+
+    function LogLoadout(team) {
+        let list = m_arrMovableWeaponSlots.filter(slot => !['melee', 'c4'].includes(slot)).map(slot => {
+            let id = LoadoutAPI.GetItemID(team, slot);
+            return (id && id !== '0') ? slot + '=' + InventoryAPI.GetItemDefinitionName(id).replace('weapon_', '') : '';
+        });
+        $.Msg('[loadout] now ' + team + ': ' + list.filter(x => x).join(' '));
+    }
+
+    function EquipDroppedItem(selectedTeam, itemId, newSlot) {
+        let team = OverrideTeam(selectedTeam, newSlot);
+        if (!CanEquip(team, itemId, newSlot)) {
+            $.Msg('[loadout] refused: ' + InventoryAPI.GetItemDefinitionName(itemId) + ' (slot "' + InventoryAPI.GetSlot(itemId) + '") -> ' + team + ' ' + newSlot);
+            $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_notequipped', 'MOUSE');
+            return;
+        }
+
+        let isWeapon = IsWeaponSlot(newSlot);
+        let defName = InventoryAPI.GetItemDefinitionName(itemId);
+        if (!LoadoutAPI.EquipItemInSlot(team, itemId, newSlot)) {
+            $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_notequipped', 'MOUSE');
+            return;
+        }
+
+        if (isWeapon) {
+            $.Msg('[loadout] moved ' + defName + ' -> ' + team + ' ' + newSlot);
+            $.Schedule(1.0, () => LogLoadout(team));
+        }
+        if (isWeapon) m_currentCharWeaponId[selectedTeam] = itemId;
+        $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_putdown', 'MOUSE');
+        RequestRefresh();
+    }
+
     function OnDragDrop(elPanel, elDragImage) {
         let newSlot = elPanel.GetAttributeString('data-slot', '');
-        if (newSlot) {
-            let equipSuccess = LoadoutAPI.EquipItemInSlot(m_selectedTeam, elDragImage.itemid, newSlot);
-            if (equipSuccess) {
-                $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_putdown', 'MOUSE');
-                UpdateItemList();
-                FillOutGridItems(m_selectedTeam);
-                
-                if (newSlot === 'customplayer') {
-                    m_currentCharId[m_selectedTeam] = '';
-                    UpdateCharModel(m_selectedTeam);
-                } else if (newSlot === 'clothing_hands') {
-                    m_currentCharGlovesId['ct'] = '';
-                    m_currentCharGlovesId['t'] = '';
-                    UpdateCharModel('ct');
-                    UpdateCharModel('t');
-                } else {
-                    let slotType = InventoryAPI.GetSlot(elDragImage.itemid);
-                    let validWeaponPrefixes = ['melee', 'secondary', 'smg', 'rifle', 'heavy', 'c4', 'equipment'];
-                    let isWeapon = slotType && validWeaponPrefixes.some(prefix => slotType.startsWith(prefix));
+        let itemId = m_dragItemId || elDragImage.itemid;
+        if (!newSlot || !itemId || itemId === '0') return;
 
-                    if (isWeapon) {
-                        m_currentCharWeaponId[m_selectedTeam] = '';
-                        UpdateCharModel(m_selectedTeam, elDragImage.itemid);
-                    } else {
-                        UpdateCharModel(m_selectedTeam);
-                    }
-                }
-            } else {
-                $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_notequipped', 'MOUSE');
-            }
+        if (newSlot === 'side_slots') {
+            if (elPanel.GetAttributeString('data-team', '') !== m_selectedTeam) return;
+            let itemSlot = InventoryAPI.GetSlot(itemId);
+            let entry = itemSlot && m_arrGenericCharacterGlobalSlots.find(e => GetCategory(e.slot) === GetCategory(itemSlot));
+            if (!entry) return;
+            if (typeof ItemInfo.IsSpraySealed === 'function' && ItemInfo.IsSpraySealed(itemId)) return;
+            newSlot = entry.slot;
         }
+
+        let team = m_selectedTeam;
+        $.Schedule(0.05, () => EquipDroppedItem(team, itemId, newSlot));
     }
 
     function RegisterGridItemEvents(team) {
@@ -945,7 +1057,7 @@ function OpenContextMenu( elPanel )
         elGrid.Children().forEach(column => {
             let aPanels = column.Children().filter(panel => panel.GetAttributeString('data-slot', '') !== '');
             aPanels.forEach(panel => {
-                if (column.GetAttributeString('data-slot', '') !== 'equipment' && column.GetAttributeString('data-slot', '') !== 'grenadeTiles') {
+                if (column.GetAttributeString('data-slot', '') !== 'equipment' && column.GetAttributeString('data-slot', '') !== 'grenade') {
                     LoadoutSlotItemTileEvents(panel);
                     ItemDragTargetInstances(panel);
                 }
@@ -975,8 +1087,8 @@ function OpenContextMenu( elPanel )
 })();
 
 (function () {
-    LoadoutGrid.Init();
     $.RegisterEventHandler('ReadyForDisplay', $.GetContextPanel(), LoadoutGrid.OnReadyForDisplay);
-    $.RegisterEventHandler('UnreadyForDisplay', $.GetContextPanel(), LoadoutGrid.OnReadyFirstImageHandler ? LoadoutGrid.OnReadyFirstImageHandler : LoadoutGrid.OnUnreadyForDisplay);
+    $.RegisterEventHandler('UnreadyForDisplay', $.GetContextPanel(), LoadoutGrid.OnUnreadyForDisplay);
     $.RegisterForUnhandledEvent('ShowLoadoutForItem', LoadoutGrid.ShowLoadoutForItem);
+    $.Schedule(0.0, LoadoutGrid.OnReadyForDisplay);
 })();

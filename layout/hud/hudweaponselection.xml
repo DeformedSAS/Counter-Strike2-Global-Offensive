@@ -65,9 +65,11 @@
   </snippets>
 
   <CSGOHudWeaponSelection class="weapon-selection" hittest="false" hittestchildren="false">
+   <Panel id="id-weapon-selection-list__always-on-container" class="weapon-selection-list__always-on-container">
     <Panel class="weapon-row kit">
-      <Image id="DefuseIcon" class="weapon-selection-list__kit HUD--has-kit--on-pickup--listener hud-colorize-wash" src="file://{images}/icons/equipment/defuser.svg" texturewidth="38px" scaling="stretch-to-fit-preserve-aspect" />
+        <Image id="DefuseIcon" class="weapon-selection-list__kit HUD--has-kit--on-pickup--listener cl-hud-wash-color" src="file://{images}/icons/equipment/defuser.svg" texturewidth="38px" scaling="stretch-to-fit-preserve-aspect" />
     </Panel>
+   </Panel>
 
     <Panel class="weapon-selection-list" id="weapon-selection-list" />
 

@@ -503,7 +503,7 @@
 
 .loadout-grid-container .loadout-team-select-btn.loadout-valid-target
 {
-    border: 2px dashed white;
+    border: 2px solid white;
 }
 
 .loadout-grid-container .loadout-team-select-btn:hover
@@ -613,7 +613,7 @@
 
 .loadout-grid-container .loadout-grid__slots__ct .loadout-valid-target
 {
-    border: 2px dashed ct-color;
+    border: 2px solid ct-color;
     box-shadow: inset #1a1a1a67 0px 0px 12px 0px;
 }
 
@@ -659,7 +659,7 @@
 
 .loadout-grid-container.loadout_t_selected .loadout-valid-target
 {
-    border: 2px dashed t-color;
+    border: 2px solid t-color;
     box-shadow: inset #1a1a1a67 0px 0px 12px 0px;
 }
 
@@ -739,4 +739,9 @@ VerticalScrollBar {
 	opacity: 0;
 	visibility: collapse;
 	overflow: noclip;
+}
+
+.loadout-grid-container .loadout-grid__row-slots .loadout-model-panel__slot.loadout-valid-target
+{
+    border: 2px solid white;
 }

@@ -11,7 +11,7 @@
 
     <CSGOHud hittest="false">
         
-        <CSGOBlurTarget id="HudBlurSecondary" blurrects="MapDraft HudHintText HudProgressBar HudAlerts RoundImpactScoreMain" class="HudBlur" hittest="false" hittestchildren="false">
+        <CSGOBlurTarget id="HudBlurSecondary" blurrects="MapDraft HudHintText HudProgressBar HudAlerts RoundImpactScoreMain jsHudSpecplayer__Bg RadarBlurSquare" class="HudBlur" hittest="false" hittestchildren="false">
             <CSGOBackbufferImagePanel class="full-width full-height" />
         </CSGOBlurTarget>
 
@@ -42,6 +42,7 @@
             <CSGOHudMissionPanel id="HudMissionPanel" />
             <CSGOHudGuardianPanel id="HudGuardianPanel" />
             <CSGOHudDMBonusPanel id="HudDMBonusPanel" />
+			<CSGORetakePanel id="HudRetake" hittest="false" hittestchildren="false" />
         </Panel>
 
         <CSGOHudTeamCounter id="HudTeamCounter" hittest="false" hittestchildren="false" />
@@ -54,10 +55,7 @@
             <CSGOShieldDamageAlert id="ShieldDamageAlert"/>
             <CSGOHudSpecPlayer id="HudSpecPlayer" hittest="false" hittestchildren="false" />
             <Frame id="HudTabletHints" src="file://{resources}/layout/hud/hudtablethints.xml" />
-        </Panel>
-
-        <Panel id="HudHealthArmorPanel" hittest="false" hittestchildren="false">
-            <CSGOHudHealthArmor id="HudHealthArmor"/>
+			<CSGOHudHealthArmor id="HudHealthAmmoCenter"/>
         </Panel>
 
         <Panel id="HudLowerLeft" hittest="false" hittestchildren="false">
@@ -66,14 +64,10 @@
         </Panel>
 
         <CSGOHudRadio id="HudRadio" hittest="false" hittestchildren="false" />
-        <CSGORetakePanel id="HudRetake" hittest="false" hittestchildren="false" />
 
         <Panel id="HudBottomRight" hittest="false" hittestchildren="false">
             <CSGOHudWeaponPanel id="HudWeaponPanel"/>
-        </Panel>
-        
-        <Panel id="HudBottomRightSelection" hittest="false" hittestchildren="false">
-            <CSGOHudWeaponSelection id="HudWeaponSelection"/>
+			<CSGOHudWeaponSelection id="HudWeaponSelection"/>
         </Panel>
 
         <Panel id="HudTopRight" hittest="false" hittestchildren="false">
@@ -83,7 +77,7 @@
 
         <CSGOHudFreezePanel id="HudFreezePanel" hittest="false" hittestchildren="false" />
 
-        <CSGOBlurTarget id="HudBlur" blurrects="Scoreboard EndOfMatch BuyMenu HudVote MapOverview sliding-panel--TERRORIST sliding-panel--CT" class="HudBlur" hittest="false" hittestchildren="false">
+        <CSGOBlurTarget id="HudBlur" blurrects="Scoreboard BuyMenu HudVote MapOverview RetakeLoadoutBlur sliding-panel--TERRORIST sliding-panel--CT" class="HudBlur" hittest="false" hittestchildren="false">
             <CSGOBackbufferImagePanel class="full-width full-height" />
         </CSGOBlurTarget>
 

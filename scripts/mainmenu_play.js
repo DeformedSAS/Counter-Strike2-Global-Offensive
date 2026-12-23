@@ -604,6 +604,10 @@ function _GoBtnParticle()
 			return;
 		}
 
+		var bKeepEmptyWorkshop = m_isWorkshop
+			&& m_activeMapGroupSelectionPanelID === k_workshopPanelId
+			&& !_GetSelectedWorkshopMap();
+
 		m_serverSetting = settings.options.server;
 		m_gameModeSetting = settings.game.mode;
 		
@@ -620,6 +624,13 @@ function _GoBtnParticle()
 			&& settings.game.mapgroupname.includes( '@workshop' );
 		
 		                                                                      
+		// FIX: while viewing the workshop tab with no subscribed maps, stale lobby settings must not kick us out of it
+		if ( bKeepEmptyWorkshop )
+		{
+			m_isWorkshop = true;
+			m_serverSetting = 'listen';
+		}
+
 		$.GetContextPanel().SwitchClass( "gamemode", m_gameModeSetting );
 		$.GetContextPanel().SwitchClass("gamemode", m_isWorkshop ? "workshop" : _RealGameMode());
 		$.GetContextPanel().SwitchClass( "serversetting", m_serverSetting );
@@ -2016,6 +2027,15 @@ function _GetSelectedWorkshopMapButtons ()
 		var gameModeFlags = m_gameModeFlags[ m_serverSetting + m_gameModeSetting ] ? m_gameModeFlags[ m_serverSetting + m_gameModeSetting ] : 0;
 		var primePreference = m_serverPrimeSetting;
 
+		// FIX: empty workshop (no subscribed maps) -> don't push an empty mapgroupname to the lobby.
+		// That update came back through _SyncDialogsFromSessionSettings and flipped m_isWorkshop to false,
+		// which hid the workshop tab again.
+		if ( m_isWorkshop && !_GetSelectedWorkshopMap() )
+		{
+			_SwitchToWorkshopTab( true );
+			return;
+		}
+
 		var selectedMaps;
 
         if ( m_isWorkshop )
@@ -2481,6 +2501,16 @@ $.OnGameModeFlagsBtnClicked = function (resumeMatchmakingHandle = '') {
 	{
 		                         
 		var elSelectedMaps = _GetSelectedWorkshopMapButtons();
+
+			// FIX: nothing to play in an empty workshop; don't open the mode popup (it would start from stale lobby settings)
+			if ( elSelectedMaps.length === 0 )
+			{
+				var btnStartSearch = $.GetContextPanel().FindChildInLayoutFile( 'StartMatchBtn' );
+				if ( btnStartSearch )
+					btnStartSearch.RemoveClass( 'pressed' );
+				_NoMapSelectedPopup();
+				return;
+			}
 		var modes = [];
 
 		for ( var iMap = 0; iMap < elSelectedMaps.length; ++iMap )

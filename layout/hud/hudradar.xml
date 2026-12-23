@@ -62,6 +62,7 @@
 <CSGOHudRadar class="hud-radar" hittest="false">
     <Panel id="Radar" clampfractionalpixelpositions="false">
         <Panel id="Radar__Round">
+		<Panel id="RadarBlurRound" class="radar-blur radar-blur--round" hittest="false" />
             <Panel id="Radar__Round--Inner">
                 <Panel id="Radar__Round--InnerTransform" force-no-composition-layer="true" class="additive" />
             </Panel>
@@ -70,6 +71,7 @@
         </Panel>
 
         <Panel id="Radar__Square">
+		<Panel id="RadarBlurSquare" class="radar-blur radar-blur--square" hittest="false" />
             <Panel id="Radar__Square--Inner">
                 <Panel id="Radar__Square--InnerTransform" force-no-composition-layer="true" class="additive" />
             </Panel>

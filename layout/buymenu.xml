@@ -81,7 +81,7 @@
 				<Panel class="buywheel-item__textbox">
 					                                                                     
 					<Label id="ItemName" class="buywheel-item__name"/>
-					<Image id="ItemIcon" class="buywheel-item__icon"/>
+					<Image id="ItemIcon" class="buywheel-item__icon cl-hud-wash-color"/>
 					<Label id="ItemPrice" class="buywheel-item__price"/>
 				</Panel>
 			</Panel>

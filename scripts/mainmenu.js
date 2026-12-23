@@ -2386,36 +2386,10 @@ else if ( backgroundMap === 'vertigo' )
 	};
 	
 var _ShowDevContextMenu = function() {
-    function showOperation() {
-        var elPanel = UiToolkitAPI.ShowCustomLayoutPopupParameters(
-            '',
-            'file://{resources}/layout/operation/operation_main.xml',
-            'none'
-        );
-        $.DispatchEvent('PlaySoundEffect', 'tab_mainmenu_inventory', 'MOUSE');
-        elPanel.SetAttributeInt("season_access", 10);
-    }
-
-    function showWelcomePopup() {
-        UiToolkitAPI.ShowCustomLayoutPopupParameters(
-            '',
-            'file://{resources}/layout/operation/operation_mainmenu.xml',
-            'none'
-        );
-		elPanel.SetAttributeInt("season_access", 10);
-    }
-
     var items = [
         { label: 'ControlsLib', jsCallback: _NavigateToTab.bind(undefined, 'JSConsolsLib', 'controlslibrary') },
         { label: 'DevUI', jsCallback: _NavigateToTab.bind(undefined, 'JSTests1', 'mainmenu_tests') },
         { label: 'CS360', jsCallback: _NavigateToTab.bind(undefined, 'JSCS360', 'mainmenu_playerstats') },
-
-        { label: 'Operation MainMenu', jsCallback: showWelcomePopup.bind(undefined) },
-
-        { label: 'S2 Buymenu', jsCallback: _NavigateToTab.bind(undefined, 'JSBuymenu2', 'buymenu_cs2') },
-        { label: 'S1 Buymenu', jsCallback: _NavigateToTab.bind(undefined, 'JSBuymenu', 'buymenu') },
-
-        { label: 'OperationMain', jsCallback: showOperation.bind(undefined) },
         { label: 'Enable Vanity Debug', jsCallback: function() {
             $('#MainMenuVanityPlayer0').Children()[0].style.visibility = 'visible';
         }.bind() }

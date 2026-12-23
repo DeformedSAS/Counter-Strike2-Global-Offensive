@@ -81,10 +81,7 @@ CSGOHud,
 
 #HudHealthArmorPanel
 {
-	y:-20px;
-	x: -320px;
-    horizontal-align: center;
-    vertical-align: bottom;                                                                                                                                   
+    horizontal-align: center;                                                                                                                              
 }
 
 #HudLowerLeft
@@ -146,36 +143,25 @@ CSGOHud,
 	position: 0px 460px 0px; 
 }
 
-#HudBottomRight 
+#HudBottomRight
 {
-	horizontal-align: right;
-	vertical-align: bottom;
-	x: 60px;
+    horizontal-align: right;
+    vertical-align: bottom;
     flow-children: down;
     height:100%;
     width:100%;
-	margin-bottom: 5px;
 }
 
 #HudWeaponPanel
 {
-	horizontal-align: center;
-	vertical-align: bottom;
+    horizontal-align: right;
+    vertical-align: bottom;
 }
 
 #HudWeaponSelection
 {
 	horizontal-align: right;
 	vertical-align: bottom;
-}
-
-#HudBottomRightSelection
-{
-	horizontal-align: right;
-	vertical-align: bottom;
-    flow-children: down;
-    height:100%;
-    width:100%;
 }
 
 #HudInWorld,

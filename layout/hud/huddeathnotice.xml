@@ -8,7 +8,7 @@
         <snippet name="DeathNotice">
             <Panel class="DeathNotice">
                 <Panel class="DeathNoticeBGBorder">
-                    <Panel class="DeathNoticeBG" />
+                    <Panel id="DeathNoticeBG" class="DeathNoticeBG" />
                     <Image class="DeathNoticeBGGradient" src="file://{images}/hud/deathnotice/radialgradient.png" scaling="stretch" />
                 </Panel>
                 <Panel class="DeathNoticeContent">

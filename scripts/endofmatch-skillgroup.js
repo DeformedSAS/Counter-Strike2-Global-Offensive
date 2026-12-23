@@ -268,8 +268,8 @@ var EOM_Skillgroup = (function () {
         elModel.RemoveClass( 'hidden' );
         elModel.SetCameraPosition( -15.10, 0.00, 0.00 );
         elModel.SetCameraAngles( 0.00,  0.00,  0.00 );
-        elModel.AddParticleSystem( 'nuke_sparks1_glow', '', false );
-        elModel.AddParticleSystem( 'nuke_sparks1_core', '', false );
+        elModel.AddParticleSystem( 'nuke_sparks1_glow', '', true );
+        elModel.AddParticleSystem( 'nuke_sparks1_core', '', true );
     }
 
     function _RevealNewIcon ( oData, bIsRankDown )

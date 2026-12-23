@@ -212,6 +212,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon
 {
 	background-image: url("file://{images}/hud/kill_1_def.png");
+	visibility: collapse;
 	background-size: 100% 100%;
 	width: 94px;
 	height: 99px;
@@ -220,6 +221,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon--Headshot
 {
 	background-image: url("file://{images}/hud/kill_1_head.png");
+	visibility: collapse;
 }
 
 .Kills__Icon--Outline
@@ -238,7 +240,6 @@ CSGOHudWeaponPanel Label
 	animation-name: KillIconShowAnim1;
 	animation-duration: .33s;
 	animation-delay: 0s;
-	sound: "UIPanorama.kill_doof";
 	animation-timing-function: linear;
 	animation-iteration-count: 1;
 }
@@ -247,6 +248,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon2
 {
 	background-image: url("file://{images}/hud/kill_2_def.png");
+	visibility: collapse;
 	background-size: 100% 100%;
 	width: 94px;
 	height: 99px;
@@ -255,6 +257,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon2--Headshot
 {
 	background-image: url("file://{images}/hud/kill_2_head.png");
+	visibility: collapse;
 }
 
 .Kills__Icon2--Outline
@@ -272,7 +275,6 @@ CSGOHudWeaponPanel Label
 	animation-name: KillIconShowAnim2;
 	animation-duration: .33s;
 	animation-delay: 0s;
-	sound: "UIPanorama.kill_doof";
 	animation-timing-function: linear;
 	animation-iteration-count: 1;
 }
@@ -281,6 +283,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon3
 {
 	background-image: url("file://{images}/hud/kill_3_def.png");
+	visibility: collapse;
 	background-size: 100% 100%;
 	width: 94px;
 	height: 99px;
@@ -289,6 +292,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon3--Headshot
 {
 	background-image: url("file://{images}/hud/kill_3_head.png");
+	visibility: collapse;
 }
 
 .Kills__Icon3--Outline
@@ -306,7 +310,6 @@ CSGOHudWeaponPanel Label
 	animation-name: KillIconShowAnim3;
 	animation-duration: .33s;
 	animation-delay: 0s;
-	sound: "UIPanorama.kill_doof";
 	animation-timing-function: linear;
 	animation-iteration-count: 1;
 }
@@ -315,6 +318,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon4
 {
 	background-image: url("file://{images}/hud/kill_4_def.png");
+	visibility: collapse;
 	background-size: 100% 100%;
 	width: 94px;
 	height: 99px;
@@ -323,6 +327,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon4--Headshot
 {
 	background-image: url("file://{images}/hud/kill_4_head.png");
+	visibility: collapse;
 }
 
 .Kills__Icon4--Outline
@@ -340,7 +345,6 @@ CSGOHudWeaponPanel Label
 	animation-name: KillIconShowAnim4;
 	animation-duration: .33s;
 	animation-delay: 0s;
-	sound: "UIPanorama.kill_doof";
 	animation-timing-function: linear;
 	animation-iteration-count: 1;
 }
@@ -349,8 +353,8 @@ CSGOHudWeaponPanel Label
 .Kills__Icon5
 {
 	background-image: url("file://{images}/hud/kill_5_def.png");
+	visibility: collapse;
 	background-size: 100% 100%;
-	sound: "UIPanorama.DeathMatchBonusKill";
 	width: 94px;
 	height: 99px;
 }
@@ -358,7 +362,7 @@ CSGOHudWeaponPanel Label
 .Kills__Icon5--Headshot
 {
 	background-image: url("file://{images}/hud/kill_5_head.png");
-	sound: "UIPanorama.DeathMatchBonusKill";
+	visibility: collapse;
 }
 
 .Kills__Icon5--Outline
@@ -376,7 +380,6 @@ CSGOHudWeaponPanel Label
 	animation-name: KillIconShowAnim5;
 	animation-duration: .33s;
 	animation-delay: 0s;
-	sound: "UIPanorama.DeathMatchBonusKill";
 	animation-timing-function: linear;
 	animation-iteration-count: 1;
 }
@@ -460,46 +463,12 @@ CSGOHudWeaponPanel Label
 	width: 125px;
 	margin-top: 43px;
 	margin-left: 499px;
-	animation-name: weapon--change;
-    animation-duration: 0.1s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: 1;
-}
-@keyframes 'weapon--change'
-{
-    0%
-    {
-        transform: scale3d( 0.75, 0.75, 0.75 );
-    }
-    
-    100%
-    {
-        transform: scale3d( 1, 1, 1.0 );
-    }
-    
 }
 
 .Ammo--Hidden
 {
 	opacity: 0;
 	overflow: noclip;
-	animation-name: weapon--change2;
-    animation-duration: 0.1s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: 1;
-}
-@keyframes 'weapon--change2'
-{
-    0%
-    {
-        transform: scale3d( 1, 1, 1.0 );
-    }
-    
-    100%
-    {
-        transform: scale3d( 0.0, 0.0, 0.0 );
-    }
-    
 }
 
 .Ammo__Clip, 
@@ -598,19 +567,11 @@ CSGOHudWeaponPanel Label
 {
 	width: 100%;
 	height: 100%;
-	animation-name: weapon--change;
-    animation-duration: 0.1s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: 1;
 }
 
 .AmmoAnim__Bullets--Hidden
 {
 	opacity: 0;
-	animation-name: weapon--change2;
-    animation-duration: 0.1s;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: 1;
 }
 
 .AmmoAnim__BulletIcon

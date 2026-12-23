@@ -1,0 +1,202 @@
+<root>
+	<styles>
+		<include src="file://{resources}/styles/csgostyles.css" />
+		<include src="file://{resources}/styles/settings/settings.css" />
+		<include src="file://{resources}/styles/mainmenu.css"/>
+	</styles>
+
+	<scripts>
+		<include src="file://{resources}/scripts/settingsmenu_shared.js" />
+	</scripts>
+
+	<Panel useglobalcontext="true" class="SettingsMenuTab">
+		<Panel id="id-navbar-tabs" class="content-navbar content-navbar__tabs--noflow content-navbar__tabs">
+			<Panel id="SettingsMenuJumpButtons" class="content-navbar__tabs__center-container   content-navbar__tabs--small">
+                <RadioButton class="content-navbar__tabs__btn" onactivate="SettingsMenuShared.ScrollToId(&apos;SettingsFpLegs_general&apos;)" group="SettingsFpLegs">
+                    <Label text="#cs2go_fplegs_sec_general" />
+                </RadioButton>
+                <RadioButton class="content-navbar__tabs__btn" onactivate="SettingsMenuShared.ScrollToId(&apos;SettingsFpLegs_position&apos;)" group="SettingsFpLegs">
+                    <Label text="#cs2go_fplegs_sec_position" />
+                </RadioButton>
+                <RadioButton class="content-navbar__tabs__btn" onactivate="SettingsMenuShared.ScrollToId(&apos;SettingsFpLegs_torso&apos;)" group="SettingsFpLegs">
+                    <Label text="#cs2go_fplegs_sec_torso" />
+                </RadioButton>
+                <RadioButton class="content-navbar__tabs__btn" onactivate="SettingsMenuShared.ScrollToId(&apos;SettingsFpLegs_motion&apos;)" group="SettingsFpLegs">
+                    <Label text="#cs2go_fplegs_sec_motion" />
+                </RadioButton>
+                <RadioButton class="content-navbar__tabs__btn" onactivate="SettingsMenuShared.ScrollToId(&apos;SettingsFpLegs_shadow&apos;)" group="SettingsFpLegs">
+                    <Label text="#cs2go_fplegs_sec_shadow" />
+                </RadioButton>
+			</Panel>
+		</Panel>
+
+		<Panel class="SettingsMenuTabContent vscroll">
+			<Panel id="SettingsFpLegs_general" class="SettingsBackground">
+				<Panel class="SettingsSectionTitleContianer">
+					<Label class="SettingsSectionTitleLabel" text="#cs2go_fplegs_sec_general" />
+				</Panel>
+				<Panel class ="top-bottom-flow full-width">
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_enable_tt">
+							<Label text="#cs2go_fplegs_enable" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_enable">
+								<Label text="#GameUI_Yes" value="1" id="fpl_enable0"/>
+								<Label text="#GameUI_No" value="0" id="fpl_enable1"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_strict_tt">
+							<Label text="#cs2go_fplegs_strict" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_strict_shoulddraw">
+								<Label text="#GameUI_Yes" value="1" id="fpl_strict0"/>
+								<Label text="#GameUI_No" value="0" id="fpl_strict1"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+				</Panel>
+			</Panel>
+
+			<Panel id="SettingsFpLegs_position" class="SettingsBackground">
+				<Panel class="SettingsSectionTitleContianer">
+					<Label class="SettingsSectionTitleLabel" text="#cs2go_fplegs_sec_position" />
+				</Panel>
+				<Panel class ="top-bottom-flow full-width">
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_back_tt">
+							<CSGOSettingsSlider id="fpl_back" text="#cs2go_fplegs_back" displayprecision="1" max="16" min="-4" convar="cl_fp_legs_back"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_down_tt">
+							<CSGOSettingsSlider id="fpl_down" text="#cs2go_fplegs_down" displayprecision="1" max="8" min="-8" convar="cl_fp_legs_down"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_hip_back_tt">
+							<CSGOSettingsSlider id="fpl_hipback" text="#cs2go_fplegs_hip_back" displayprecision="1" max="20" min="0" convar="cl_fp_legs_hip_back"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_hip_up_tt">
+							<CSGOSettingsSlider id="fpl_hipup" text="#cs2go_fplegs_hip_up" displayprecision="1" max="12" min="-6" convar="cl_fp_legs_hip_up"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_hip_drop_tt">
+							<Label text="#cs2go_fplegs_hip_drop" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_hip_drop">
+								<Label text="#GameUI_Yes" value="1" id="fpl_hipdrop0"/>
+								<Label text="#GameUI_No" value="0" id="fpl_hipdrop1"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_crouch_back_tt">
+							<CSGOSettingsSlider id="fpl_crouchback" text="#cs2go_fplegs_crouch_back" displayprecision="1" max="16" min="0" convar="cl_fp_legs_crouch_back"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+				</Panel>
+			</Panel>
+
+			<Panel id="SettingsFpLegs_torso" class="SettingsBackground">
+				<Panel class="SettingsSectionTitleContianer">
+					<Label class="SettingsSectionTitleLabel" text="#cs2go_fplegs_sec_torso" />
+				</Panel>
+				<Panel class ="top-bottom-flow full-width">
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_spine_tilt_tt">
+							<CSGOSettingsSlider id="fpl_spine" text="#cs2go_fplegs_spine_tilt" displayprecision="0" max="90" min="0" convar="cl_fp_legs_spine_tilt"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_pelvis_tilt_tt">
+							<CSGOSettingsSlider id="fpl_pelvis" text="#cs2go_fplegs_pelvis_tilt" displayprecision="0" max="90" min="0" convar="cl_fp_legs_pelvis_tilt"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_hide_tt">
+							<Label text="#cs2go_fplegs_hide" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_hide_roots">
+								<Label text="#cs2go_fplegs_hide_headarms" value="neck_0,arm_upper_L,arm_lower_L,arm_upper_R,arm_lower_R" id="fpl_hide0"/>
+								<Label text="#cs2go_fplegs_hide_chest" value="spine_3" id="fpl_hide1"/>
+								<Label text="#cs2go_fplegs_hide_belly" value="spine_2" id="fpl_hide2"/>
+								<Label text="#cs2go_fplegs_hide_waist" value="spine_1" id="fpl_hide3"/>
+								<Label text="#cs2go_fplegs_hide_legsonly" value="spine_0" id="fpl_hide4"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_collapse_tt">
+							<Label text="#cs2go_fplegs_collapse" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_collapse_to">
+								<Label text="#cs2go_fplegs_col_spine3" value="spine_3" id="fpl_collapse0"/>
+								<Label text="#cs2go_fplegs_col_spine2" value="spine_2" id="fpl_collapse1"/>
+								<Label text="#cs2go_fplegs_col_spine1" value="spine_1" id="fpl_collapse2"/>
+								<Label text="#cs2go_fplegs_col_pelvis" value="pelvis" id="fpl_collapse3"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_collapse_down_tt">
+							<CSGOSettingsSlider id="fpl_collapsedown" text="#cs2go_fplegs_collapse_down" displayprecision="1" max="10" min="0" convar="cl_fp_legs_collapse_down"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+				</Panel>
+			</Panel>
+
+			<Panel id="SettingsFpLegs_motion" class="SettingsBackground">
+				<Panel class="SettingsSectionTitleContianer">
+					<Label class="SettingsSectionTitleLabel" text="#cs2go_fplegs_sec_motion" />
+				</Panel>
+				<Panel class ="top-bottom-flow full-width">
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_body_follow_tt">
+							<CSGOSettingsSlider id="fpl_follow" text="#cs2go_fplegs_body_follow" displayprecision="2" max="1" min="0" convar="cl_fp_legs_body_follow"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_height_smoothing_tt">
+							<CSGOSettingsSlider id="fpl_smooth" text="#cs2go_fplegs_height_smoothing" displayprecision="2" max="0.5" min="0" convar="cl_fp_legs_height_smoothing"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_crouch_alpha_tt">
+							<CSGOSettingsSlider id="fpl_crouchalpha" text="#cs2go_fplegs_crouch_alpha" displayprecision="2" max="1" min="0" convar="cl_fp_legs_crouch_alpha"/>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+				</Panel>
+			</Panel>
+
+			<Panel id="SettingsFpLegs_shadow" class="SettingsBackground">
+				<Panel class="SettingsSectionTitleContianer">
+					<Label class="SettingsSectionTitleLabel" text="#cs2go_fplegs_sec_shadow" />
+				</Panel>
+				<Panel class ="top-bottom-flow full-width">
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_shadow_tt">
+							<Label text="#cs2go_fplegs_shadow" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_shadow_mode">
+								<Label text="#cs2go_fplegs_shadow_none" value="0" id="fpl_shadow0"/>
+								<Label text="#cs2go_fplegs_shadow_legs" value="1" id="fpl_shadow1"/>
+								<Label text="#cs2go_fplegs_shadow_full" value="2" id="fpl_shadow2"/>
+								<Label text="#cs2go_fplegs_shadow_nohead" value="3" id="fpl_shadow3"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_shadow_hide_tt">
+							<Label text="#cs2go_fplegs_shadow_hide" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_shadow_hide_roots">
+								<Label text="#cs2go_fplegs_shide_head" value="neck_0" id="fpl_shadowhide0"/>
+								<Label text="#cs2go_fplegs_shide_chest" value="spine_3" id="fpl_shadowhide1"/>
+								<Label text="#cs2go_fplegs_shide_hips" value="spine_0" id="fpl_shadowhide2"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+						<TooltipPanel class="SettingsMenuDropdownContainer" tooltip="#cs2go_fplegs_shadow_gun_tt">
+							<Label text="#cs2go_fplegs_shadow_gun" class="half-width"/>
+							<CSGOSettingsEnumDropDown class="PopupButton" convar="cl_fp_legs_shadow_gun">
+								<Label text="#GameUI_Yes" value="1" id="fpl_shadowgun0"/>
+								<Label text="#GameUI_No" value="0" id="fpl_shadowgun1"/>
+							</CSGOSettingsEnumDropDown>
+						</TooltipPanel>
+						<Panel class="horizontal-separator"/>
+				</Panel>
+			</Panel>
+
+		</Panel>
+		<Panel class="content-controls-actions-bar">
+			<Button id="SettingsRestoreFpLegs"
+					class="PopupButton"
+					onactivate="SettingsMenuShared.ShowConfirmReset( SettingsMenuShared.ResetControls, '#settings_reset_confirm_game_desc' );"
+					onmouseover="UiToolkitAPI.ShowTextTooltip( 'SettingsRestoreFpLegs', '#tooltip_reset_defaults' );"
+					onmouseout="UiToolkitAPI.HideTextTooltip();" >
+				<Image id="FpLegsSettingsImg" texturewidth="-1" textureheight="28" src="file://{images}/icons/ui/recent.svg" />
+				<Label text="#settings_reset" />
+			</Button>
+		</Panel>
+	</Panel>
+</root>

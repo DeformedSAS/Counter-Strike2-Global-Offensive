@@ -14,7 +14,7 @@
         <Panel id="FreezePanel" class="FreezePanel FreezePanel__BG-Blur overflow-noclip">
             <Panel class="left-right-flow overflow-noclip">
                 <Panel class="FreezePanel__Content overflow-noclip">
-                    <Panel class="FreezePanel__BG" />
+                    <Panel id="FreezePanel_BG" class="FreezePanel__BG" />
                     <Panel class="top-bottom-flow full-width overflow-noclip">
                         <Label id="MedalText" class="FreezePanel__MedalText" html="true" />
                         <Panel class="full-width overflow-noclip">

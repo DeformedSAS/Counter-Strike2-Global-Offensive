@@ -175,7 +175,6 @@ var playerCard = ( function (){
 			elBgImage.style.backgroundPosition = '50% 50%';
 			elBgImage.style.backgroundSize = 'cover';
 			elBgImage.style.backgroundRepeat = 'no-repeat';
-			elBgImage.style.blur = 'gaussian(2,2,1)';
 			elBgImage.AddClass( 'player-card-bg-anim' );
 			elBgImage.visible = true;
 			return;
@@ -189,7 +188,7 @@ var playerCard = ( function (){
 		elBgImage.style.backgroundPosition = '50% 50%';
 		elBgImage.style.backgroundSize = 'auto 165%';
 		elBgImage.style.backgroundRepeat = 'no-repeat';
-		elBgImage.style.blur = 'gaussian(2,2,1)';
+		elBgImage.style.blur = 'gaussian(3,3,2)';
 		elBgImage.AddClass( 'player-card-bg-anim' );
 		elBgImage.visible = true;
 	};

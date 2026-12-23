@@ -35,6 +35,9 @@
 				</RadioButton>
                 <RadioButton id="ControllerRadio" group="SettingsNavBar" class="content-navbar__tabs__btn" onactivate='SettingsMenu.NavigateToTab("ControllerSettings")'>
                     <Label class="" text="#settings_controller" />
+				</RadioButton>
+                <RadioButton id="ExperimentalRadio" group="SettingsNavBar" class="content-navbar__tabs__btn" onactivate='SettingsMenu.NavigateToTab("ExperimentalSettings")'>
+                    <Label class="" text="#settings_experimental" />
                 </RadioButton>       
 				<Panel class="game-mode-selection-radios-spacer"></Panel>
 

@@ -7,27 +7,30 @@
 	</styles>
 	<scripts>
 		<include src="file://{resources}/scripts/common/anim_background.js" />
+		<include src="file://{resources}/scripts/mock_adapter.js" />
+		<include src="file://{resources}/scripts/hud/hudhealthammocenter.js" />
 	</scripts>
 	<Panel class="HudHealthAmmoCenter">
+		<Panel id="HudHealthArmorBG" hittest="false" visible="false" style="width: 0px; height: 0px; opacity: 0.0; visibility: collapse;" />
 		<Panel id="jsHudSpecplayer__Bg" class="HudSpecplayer__Bg">
-			<Panel class="HudSpecplayer__Bg_panel hud-colorize-wash" />
-			<Panel class="hud-spec-side-bar hud-colorize-wash additive" />
-			<Panel class="hud-spec-side-bar hud-colorize-wash horizontal-align-right additive" />
+			<Panel class="HudSpecplayer__Bg_panel cl-hud-wash-color" />
+			<Panel class="hud-spec-side-bar cl-hud-wash-color additive" />
+			<Panel class="hud-spec-side-bar cl-hud-wash-color horizontal-align-right additive" />
 			<Panel id="AnimBackgroundContainer" class="HudSpecplayerBG__Border">
 				<Panel id="TeamLogo" class="HudSpecplayerBG__TeamLogo additive" />
 			</Panel>
 			<Panel class="HudSpecplayer__player-name-contianer additive">
-				<Label class="HudSpecplayer__player-clan hud-colorize-wash additive stratum-bold" text="{s:spec_player_clan}" />
+				<Label id="CS2SpecClan" class="HudSpecplayer__player-clan cl-hud-wash-color additive stratum-bold" text="" />
 				<Panel class="left-right-flow">
-					<Label class="HudSpecplayer__player-name hud-colorize-wash additive stratum-bold" text="{s:spec_player_name}" />
+					<Label id="CS2SpecName" class="HudSpecplayer__player-name cl-hud-wash-color additive stratum-bold" text="{s:spec_player_name}" />
 				</Panel>
 				<Panel id="jsHudSpecplayer__Bg__adr_container" class="HudSpecAdr-container additive">
-					<Label class="HudSpecAdr__text--title hud-colorize-wash stratum-bold" text="#SFUI_SpecStat_type_adr" />
-					<Label class="HudSpecAdr__text stratum-bold-mono" text="{d:specplayer_d_adr}" />
+					<Label class="HudSpecAdr__text--title cl-hud-wash-color stratum-bold" text="#SFUI_SpecStat_type_adr" />
+					<Label id="CS2SpecAdr" class="HudSpecAdr__text stratum-bold-mono" text="{d:specplayer_d_adr}" />
 				</Panel>
 			</Panel>
 			<Panel id="WeaponName" class="HudSpecplayer__ItemName additive">
-				<Label html="true" id="WeaponNameLabel" class="HudSpecplayer__ItemName__label stratum-bold" text="#HudSpecPlayer_WeaponName" />
+				<Label html="true" id="WeaponNameLabel" class="HudSpecplayer__ItemName__label stratum-bold" text="" />
 			</Panel>
 			<Panel class="HudSpecplayerParentContainer additive">
 				<Label id="Stat_DamageTaken" class="HudSpecplayer__Stats_DamageTaken stratum-bold-mono" html="true" text="#Scoreboard_kills" />
@@ -48,7 +51,7 @@
 				<Label id="Stat_HeadX_4" class="HudSpecplayer__Stats_HeaderText stratum-bold-mono" text="" />
 				<Label id="Stat_HeadX_5" class="HudSpecplayer__Stats_HeaderText stratum-bold-mono" text="" />
 			</Panel>
-			<Panel class="HudSpecplayer__Stats_Numbers">
+			<Panel id="CS2SpecStatNumbers" class="HudSpecplayer__Stats_Numbers"> <!-- is this unused? -->
 				<Label class="HudSpecplayer__Stats_NumberText stratum-bold-mono" text="#Scoreboard_kills_val" />
 				<Label class="HudSpecplayer__Stats_NumberText stratum-bold-mono" text="#Scoreboard_assists_val" />
 				<Label class="HudSpecplayer__Stats_NumberText stratum-bold-mono" text="#Scoreboard_deaths_val" />
@@ -66,9 +69,9 @@
 		<Panel id="hud-HA__kills" class="hud-HA__kills">
 			<Panel class="kill-flag-svg-container">
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag1 HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur1" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="" src="file://{images}/hud/kill_1.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="default" src="file://{images}/hud/kill_pip_default.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="headshot" src="file://{images}/hud/kill_pip_headshot.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
@@ -79,9 +82,9 @@
 					</Panel>
 				</Panel>
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag2 HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur2" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="" src="file://{images}/hud/kill_2.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="default" src="file://{images}/hud/kill_pip_default.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="headshot" src="file://{images}/hud/kill_pip_headshot.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
@@ -92,9 +95,9 @@
 					</Panel>
 				</Panel>
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag3 HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur3" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="" src="file://{images}/hud/kill_3.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="default" src="file://{images}/hud/kill_pip_default.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="headshot" src="file://{images}/hud/kill_pip_headshot.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
@@ -105,9 +108,9 @@
 					</Panel>
 				</Panel>
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag4 HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur4" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="" src="file://{images}/hud/kill_4.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="default" src="file://{images}/hud/kill_pip_default.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="headshot" src="file://{images}/hud/kill_pip_headshot.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
@@ -118,9 +121,9 @@
 					</Panel>
 				</Panel>
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag5 HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur5" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="" src="file://{images}/hud/kill_5.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="default" src="file://{images}/hud/kill_pip_default.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
 						<Image class="headshot" src="file://{images}/hud/kill_pip_headshot.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect" />
@@ -131,11 +134,11 @@
 					</Panel>
 				</Panel>
 				<Panel class="hud-HA__kill-flag hud-HA__kill-flag-extra HUD--on-kill--listener">
-					<Panel class="kill-flag-bg-blur kill-flag-svg-size" />
-					<Panel class="kill-flag-bg-pattern hud-colorize-wash kill-flag-svg-size" />
-					<Panel class="additive hud-colorize-wash kill-flag-svg-size">
+					<Panel id="kill_card_blur_extra" class="kill-flag-bg-blur kill-flag-svg-size" />
+					<Panel class="kill-flag-bg-pattern cl-hud-wash-color kill-flag-svg-size" />
+					<Panel class="additive cl-hud-wash-color kill-flag-svg-size">
 						<Image class="HUD--on-kill--listener" src="file://{images}/hud/kill_extra.svg" texturewidth="150px" scaling="stretch-to-fit-preserve-aspect">
-							<Label class="hud-HA__kills__count stratum-bold" text="{d:hud-HA-kill-count}" />
+							<Label class="hud-HA__kills__count stratum-bold" text="{s:hud-HA-kill-count}" />
 						</Image>
 					</Panel>
 				</Panel>
@@ -143,33 +146,35 @@
 		</Panel>
 		<Panel class="hud-HA HUD--on-kill--listener" hittest="false">
 			<Panel class="vertical-center full-height width-fill-parent-flow additive">
-				<Panel class="hud-HA__stroke left hud-colorize-wash" />
+				<Panel class="hud-HA__stroke left cl-hud-wash-color" />
 				<Panel class="hud-HA-main-container">
-					<ProgressBar id="HealthBar" class="hud-HA-bar HUD--health--on-damage--listener" />
+					<ProgressBar id="HealthBar" class="cl-hud-wash-color hud-HA-bar HUD--health--on-damage--listener" />
+					<ProgressBar id="ArmorBar" visible="false" hittest="false" style="width: 0px; height: 0px; opacity: 0.0; visibility: collapse;" />
 					<Panel id="hud-HA-main" class="hud-HA-main">
-						<Panel class="hud-HA-armor HUD--has-armor--on-pickup--listener">
+						<Panel class="hud-HA-armor HUD--has-armor--on-pickup--listener cl-hud-wash-color">
 							<Panel class="hud-HA-icon-outline-container">
-								<Image class="hud-HA-icon hud-HA-icon--heavy hud-colorize-wash" src="file://{images}/icons/ui/shield.svg" texturewidth="26px" scaling="none" />
-								<Image class="hud-HA-icon hud-HA-icon--armor hud-colorize-wash" src="file://{images}/hud/armor.svg" texturewidth="42px" scaling="none" />
-								<Image class="hud-HA-icon hud-HA-icon--helmet hud-colorize-wash" src="file://{images}/hud/armor_helmet.svg" texturewidth="46px" scaling="none" />
+								<Image id="CS2IconHeavy" class="hud-HA-icon hud-HA-icon--heavy cl-hud-wash-color" src="file://{images}/icons/ui/shield.svg" texturewidth="26px" scaling="none" />
+								<Image id="CS2IconArmor" class="hud-HA-icon hud-HA-icon--armor cl-hud-wash-color" src="file://{images}/hud/armor.svg" texturewidth="42px" scaling="none" />
+								<Image id="CS2IconHelmet" class="hud-HA-icon hud-HA-icon--helmet cl-hud-wash-color" src="file://{images}/hud/armor_helmet.svg" texturewidth="46px" scaling="none" />
 							</Panel>
 							<Panel class="hud-HA-armor-text">
-								<Label class="hud-HA-armor-label hud-colorize-wash stratum-bold-tf" text="{d:armor}" />
+								<Label class="hud-HA-armor-label cl-hud-wash-color stratum-bold-tf" text="{s:armor}" />
 							</Panel>
 						</Panel>
 						<Panel class="hud-HA-health">
-							<Panel class="hud-HA-text HUD--health--on-damage--listener">
-								<Label class="hud-HA-health_or_ammo-label HUD--health--on-damage--listener hud-colorize-wash stratum-bold-tf" text="{d:health}" />
-								<Label class="hud-HA-health_or_ammo-label hud-colorize-wash stratum-bold-tf" text="{d:health}" />
+							<Panel id="CS2HealthText" class="hud-HA-text HUD--health--on-damage--listener">
+								<Label id="CS2HealthLabel" class="hud-HA-health_or_ammo-label HUD--health--on-damage--listener cl-hud-wash-color stratum-bold-tf" text="{s:health}" />
+								<Label class="hud-HA-health_or_ammo-label cl-hud-wash-color stratum-bold-tf" text="{s:health}" />
 							</Panel>
 						</Panel>
 					</Panel>
 				</Panel>
 			</Panel>
 			<Panel class="hud-HA-center HUD--on-kill--listener">
-				<Panel class="hud-HA-center__circle additive">
-					<Image class="hud-HA-center-ct-icon hud-ct-colorize" src="file://{images}/icons/ui/ct_logo_1c.svg" texturewidth="48px" scaling="stretch-to-fit-preserve-aspect" />
-					<Image class="hud-HA-center-t-icon hud-t-colorize" src="file://{images}/icons/ui/t_logo_1c.svg" texturewidth="48px" scaling="stretch-to-fit-preserve-aspect" />
+			<Panel class="hud-HA-center__circle additive">
+					<Image id="CTLogo" class="hud-HA-center-ct-icon hud-ct-colorize" src="file://{images}/icons/ui/ct_logo_1c.svg" texturewidth="48px" scaling="stretch-to-fit-preserve-aspect" />
+					<Image id="TLogo" class="hud-HA-center-t-icon hud-t-colorize" src="file://{images}/icons/ui/t_logo_1c.svg" texturewidth="48px" scaling="stretch-to-fit-preserve-aspect" />
+					<Image id="SurvivalLogo" class="hud-HA-center-survival-icon" src="file://{images}/icons/ui/survival.svg" texturewidth="48px" scaling="stretch-to-fit-preserve-aspect" />
 					<Panel id="JsCenterCircle" class="hud-HA-center__circle__border" />
 				</Panel>
 				<Panel id="HudSpecplayer__Avatar" class="HudSpecplayer__Avatar">
@@ -178,30 +183,29 @@
 				</Panel>
 			</Panel>
 			<Panel class="vertical-center full-height width-fill-parent-flow additive">
-				<Panel class="hud-HA__stroke right hud-colorize-wash" />
+				<Panel class="hud-HA__stroke right cl-hud-wash-color" />
 				<Panel id="hud-WPN-main" class="hud-WPN-main HUD--weapon--on-change--listener">
 					<Panel class="hud-WPN-ammo-reserve">
 						<Panel class="hud-WPN-ammo">
-							<Panel class="hud-WPN-text HUD--weapon--on-fired--listener">
-								<Label class="hud-HA-health_or_ammo-label hud-colorize-wash stratum-bold-tf" text="{d:ammo_clip}" />
+							<Panel id="CS2AmmoText" class="hud-WPN-text HUD--weapon--on-fired--listener">
+								<Label id="CS2AmmoClip" class="hud-HA-health_or_ammo-label cl-hud-wash-color stratum-bold-tf" text="" />
 							</Panel>
 						</Panel>
 						<Panel class="hud-WPN-reserve">
 							<Panel class="hud-WPN-reserve-text">
-								<Label class="hud-WPN-pipe hud-colorize-wash stratum-bold-mono" text="|" />
-								<Label class="hud-WPN-reserve-text__label hud-HA-armor-label hud-colorize-wash stratum-bold-tf" text="{d:ammo_reserve}" />
+								<Label class="hud-WPN-pipe cl-hud-wash-color stratum-bold-mono" text="|" />
+								<Label id="CS2AmmoReserve" class="hud-WPN-reserve-text__label hud-HA-armor-label cl-hud-wash-color stratum-bold-tf" text="" />
 							</Panel>
 						</Panel>
 						<Panel class="hud-HA-icon-container">
-							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-off hud-colorize-wash" src="file://{images}/hud/bullet_burst_off.svg" texturewidth="22px" scaling="none" />
-							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-on hud-colorize-wash" src="file://{images}/hud/bullet_burst_on.svg" texturewidth="22px" scaling="none" />
-							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-single hud-colorize-wash" src="file://{images}/hud/bullet_single.svg" texturewidth="22px" scaling="none" />
-							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-auto hud-colorize-wash" src="file://{images}/hud/bullet_auto.svg" texturewidth="22px" scaling="none" />
+							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-off cl-hud-wash-color" src="file://{images}/hud/bullet_burst_off.svg" texturewidth="22px" scaling="none" />
+							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-on cl-hud-wash-color" src="file://{images}/hud/bullet_burst_on.svg" texturewidth="22px" scaling="none" />
+							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-single cl-hud-wash-color" src="file://{images}/hud/bullet_single.svg" texturewidth="22px" scaling="none" />
+							<Image class="hud-HA-icon hud-WPN-ammo-icon--burst-auto cl-hud-wash-color" src="file://{images}/hud/bullet_auto.svg" texturewidth="22px" scaling="none" />
 						</Panel>
 					</Panel>
 				</Panel>
 			</Panel>
 		</Panel>
-		<Movie id="HudHighlightClip" controls="none" repeat="false" autoplay="onload" disableaudio="true" />
 	</Panel>
 </root>

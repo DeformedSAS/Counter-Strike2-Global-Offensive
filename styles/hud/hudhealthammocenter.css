@@ -1,6 +1,12 @@
 /* Prettified by Source 2 Viewer 14.1.0.0 - https://valveresourceformat.github.io */
 
 @define defaultColor: #ffffff;
+@define hud-blur-bg-color: rgba(0, 0, 0, 0.55);
+@define spec-lift: -16px;   /* how far the whole bottom hud moves up while spectating (clears the tablet / x-ray hints), tune this */
+@define backgroundDotsSize: 80px;
+@define spec-width: 500px;
+@define t-color: #eabe54;
+@define ct-color: #b4d2f0;
 @define yText: 2px;
 @define healthHeight: 53px;
 @define HA-width: 800px;
@@ -19,19 +25,29 @@ CSGOHudHealthArmor.HUD--HA--active
 	visibility: visible;
 }
 
-.hud-HA-main.HUD--has-helmet:not(.HUD--has-armor) .hud-HA-icon--armor,.hud-HA-main.HUD--has-helmet.HUD--has-armor .hud-HA-icon--armor
+.HUD--has-helmet .hud-HA-icon--armor
 {
 	opacity: 0.0;
 }
 
-.hud-HA-main:not(.HUD--has-helmet) .hud-HA-icon--helmet
+.hud-HA-icon--helmet
 {
 	opacity: 0.0;
 }
 
-.hud-HA-main:not(.HUD--has-heavyassaultsuit) .hud-HA-icon--heavy
+.HUD--has-helmet .hud-HA-icon--helmet
+{
+	opacity: 1.0;
+}
+
+.hud-HA-icon--heavy
 {
 	opacity: 0.0;
+}
+
+.HUD--has-heavyassaultsuit .hud-HA-icon--heavy
+{
+	opacity: 1.0;
 }
 
 .HUD--weapon--on-change.hud-WPN-main
@@ -346,7 +362,7 @@ CSGOHudHealthArmor.HUD--no-player
 	flow-children:right;
 }
 
-.hud-HA.HUD--on-kill
+.HUD--kill-fx .hud-HA
 {
 	animation-name: on-kill;
 	animation-duration: 0.7s;
@@ -356,7 +372,7 @@ CSGOHudHealthArmor.HUD--no-player
 
 .survival .hud-HA
 {
-	width: 550px;
+	width: 800px; /* who the fuck at valve thought this was a good idea to change to 550px? was it dave? */
 }
 
 .HUD--HA--active .hud-HA
@@ -643,7 +659,7 @@ CSGOHudHealthArmor.HUD--no-player
 	overflow: noclip;
 	horizontal-align: center;
 	vertical-align: center;
-	background-color: hud-blur-bg-color;
+	background-color: rgba(0, 0, 0, 1.0);
 	opacity-mask: url("file://{images}/masks/circle.png");
 }
 
@@ -747,7 +763,7 @@ CSGOHudHealthArmor.HUD--no-player
 
 .HUD--holding-1ammo .hud-WPN-reserve
 {
-	visibility: collapse;
+	visibility: visible;
 }
 
 .hud-HA__kills
@@ -770,12 +786,14 @@ CSGOHudHealthArmor.HUD--no-player
 
 .hud-HA__kill-flag
 {
+	visibility: collapse;
 	vertical-align:center;
 	horizontal-align:center;
 	transform: translate3d( 0px, 42px, 0px);
-	transition-property: transform;
-	transition-duration: 0.0s;
-	transition-timing-function: ease-in-out;
+	opacity: 0;
+	transition-property: transform, opacity;
+	transition-duration: 0.18s;
+	transition-timing-function: ease-out;
 	height: 100%;
 }
 
@@ -813,6 +831,7 @@ CSGOHudHealthArmor.HUD--no-player
 	background-image: url("file://{images}/backgrounds/bluedots_large.png");
 	background-size: backgroundDotsSize;
 	background-img-opacity: 0.2;
+	z-index: 1;
 }
 
 .kill-flag-bg-design
@@ -822,9 +841,15 @@ CSGOHudHealthArmor.HUD--no-player
 	height: card-svg-height;
 }
 
-.hud-HA__kill-flag.animate
+.hud-HA__kill-flag-extra
 {
-	transition-duration: 0.2s;
+	visibility: collapse;
+}
+
+.HUD--NumKills--extra .hud-HA__kill-flag-extra
+{
+	visibility: visible;
+	opacity: 1;
 }
 
 Label.hud-HA__kills__count
@@ -926,7 +951,7 @@ Label.hud-HA__kills__count
 	transform: translate3d( 0px, 0px, 0px) rotateZ(0deg);
 }
 
-.HUD--NumKills--1 .hud-HA__kill-flag1.animate,.HUD--NumKills--2 .hud-HA__kill-flag2.animate,.HUD--NumKills--3 .hud-HA__kill-flag3.animate,.HUD--NumKills--4 .hud-HA__kill-flag4.animate,.HUD--NumKills--5 .hud-HA__kill-flag5.animate,.HUD--on-kill.hud-HA__kill-flag-extra
+.HUD--kill-fx.HUD--NumKills--1 .hud-HA__kill-flag1,.HUD--kill-fx.HUD--NumKills--2 .hud-HA__kill-flag2,.HUD--kill-fx.HUD--NumKills--3 .hud-HA__kill-flag3,.HUD--kill-fx.HUD--NumKills--4 .hud-HA__kill-flag4,.HUD--kill-fx.HUD--NumKills--5 .hud-HA__kill-flag5,.HUD--kill-fx.HUD--NumKills--extra .hud-HA__kill-flag-extra
 {
 	animation-name: on-kill;
 	animation-duration: 0.7s;
@@ -934,7 +959,7 @@ Label.hud-HA__kills__count
 	animation-iteration-count: 1;
 }
 
-.HUD--NumKills--1 .hud-HA__kill-flag1.animate .kill-flag-spotlight,.HUD--NumKills--2 .hud-HA__kill-flag2.animate .kill-flag-spotlight,.HUD--NumKills--3 .hud-HA__kill-flag3.animate .kill-flag-spotlight,.HUD--NumKills--4 .hud-HA__kill-flag4.animate .kill-flag-spotlight,.HUD--NumKills--5 .hud-HA__kill-flag5.animate .kill-flag-spotlight,.HUD--NumKills--extra .hud-HA__kill-flag-extra.animate .kill-flag-spotlight
+.HUD--kill-fx.HUD--NumKills--1 .hud-HA__kill-flag1 .kill-flag-spotlight,.HUD--kill-fx.HUD--NumKills--2 .hud-HA__kill-flag2 .kill-flag-spotlight,.HUD--kill-fx.HUD--NumKills--3 .hud-HA__kill-flag3 .kill-flag-spotlight,.HUD--kill-fx.HUD--NumKills--4 .hud-HA__kill-flag4 .kill-flag-spotlight,.HUD--kill-fx.HUD--NumKills--5 .hud-HA__kill-flag5 .kill-flag-spotlight,.HUD--kill-fx.HUD--NumKills--extra .hud-HA__kill-flag-extra .kill-flag-spotlight
 {
 	animation-name: on-kill-spotlight;
 	animation-duration: 0.7s;
@@ -946,12 +971,12 @@ Label.hud-HA__kills__count
 {
 	0%
 	{
-		brightness: 6;
+		brightness: 4;
 	}
 	
 	30%
 	{
-		brightness: 6;
+		brightness: 2.5;
 	}
 	
 	100%
@@ -968,14 +993,9 @@ Label.hud-HA__kills__count
 		opacity: 0;
 	}
 	
-	1%
+	15%
 	{
-		opacity: 0.2;
-	}
-	
-	30%
-	{
-		opacity: 0.2;
+		opacity: 0.65;
 	}
 	
 	100%
@@ -988,6 +1008,7 @@ Label.hud-HA__kills__count
 .HUD--NumKills--1 .hud-HA__kill-flag1,.HUD--NumKills--2 .hud-HA__kill-flag1,.HUD--NumKills--3 .hud-HA__kill-flag1,.HUD--NumKills--4 .hud-HA__kill-flag1,.HUD--NumKills--5 .hud-HA__kill-flag1,.HUD--NumKills--extra .hud-HA__kill-flag1,.HUD--NumKills--2 .hud-HA__kill-flag2,.HUD--NumKills--3 .hud-HA__kill-flag2,.HUD--NumKills--4 .hud-HA__kill-flag2,.HUD--NumKills--5 .hud-HA__kill-flag2,.HUD--NumKills--extra .hud-HA__kill-flag2,.HUD--NumKills--3 .hud-HA__kill-flag3,.HUD--NumKills--4 .hud-HA__kill-flag3,.HUD--NumKills--5 .hud-HA__kill-flag3,.HUD--NumKills--extra .hud-HA__kill-flag3,.HUD--NumKills--4 .hud-HA__kill-flag4,.HUD--NumKills--5 .hud-HA__kill-flag4,.HUD--NumKills--extra .hud-HA__kill-flag4,.HUD--NumKills--5 .hud-HA__kill-flag5,.HUD--NumKills--extra .hud-HA__kill-flag5,.HUD--NumKills--extra .hud-HA__kills__count
 {
 	visibility: visible;
+	opacity: 1;
 }
 
 .default,.headshot,.blast,.burn,.slash,.shock
@@ -1242,6 +1263,7 @@ Label.hud-HA__kills__count
 	height: 17px;
 	vertical-align: center;
 	text-align: left;
+	visibility: collapse;
 	width: 190px;
 	color: rgba(255, 255, 255, 0.753);
 	text-overflow: ellipsis;
@@ -1484,31 +1506,46 @@ Label.hud-HA__kills__count
 	padding-right: 2px;
 }
 
-#HudHighlightClip
-{
-	width: 345px;
-	height: 195px;
-	horizontal-align:center;
-	y:-92px;
-	visibility: collapse;
-	opacity: 0;
-	brightness: 100;
-	pre-transform-scale2d: 1, 0;
-	transition-property: opacity, pre-transform-scale2d, brightness;
-	transition-duration: .0s, .2s, 1s;
-	transition-timing-function: ease-in-out;
-	padding: 5px;
-	background-color: black;
-}
-
-#HudHighlightClip.IsPlaying
+.HUD--blur-on .blur-flat-spec
 {
 	visibility: visible;
-	opacity: 1;
-	pre-transform-scale2d: 1, 1;
-	brightness: 1;
-	transition-property: opacity, pre-transform-scale2d, brightness;
-	transition-duration: 0s, 0s, 0s;
-	transition-timing-function: ease-in-out;
 }
 
+.additive
+{
+	/*-s2-mix-blend-mode: additive;*/
+}
+
+.HUD--spec-avatar .hud-HA__stroke
+{
+	visibility: collapse;
+}
+
+.HUD--spec-bar .HudSpecplayer__Bg,
+.HUD--spec-bar .HudSpecplayer__Stats,
+.HUD--spec-bar .hud-HA,
+.HUD--spec-bar .hud-HA__kills
+{
+	y: spec-lift;
+}
+
+.hud-HA-center-survival-icon
+{
+    padding: 0px;
+    opacity: 1;
+    vertical-align: center;
+    horizontal-align: center;
+    wash-color: white;
+    visibility: collapse;
+}
+
+.survival .hud-HA-center-survival-icon
+{
+    visibility: visible;
+}
+
+.survival .hud-HA-center-ct-icon,
+.survival .hud-HA-center-t-icon
+{
+    visibility: collapse;
+}
