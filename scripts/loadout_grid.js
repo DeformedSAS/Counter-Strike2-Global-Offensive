@@ -14,6 +14,7 @@ var LoadoutGrid = ( function() {
     let m_initialized = false;
     let m_tileScanActive = false;
     let m_refreshPending = false;
+    let m_lastDragTime = 0;
 
     const m_arrMovableWeaponSlots = [
         'melee', 'c4',
@@ -43,7 +44,8 @@ var LoadoutGrid = ( function() {
         'id-loadout-column1',
         'id-loadout-column2',
         'id-loadout-column3',
-        'id-loadout-column4',
+		'id-loadout-column4',
+        'id-loadout-column5',
     ];
 
     function OnReadyForDisplay() {
@@ -52,6 +54,9 @@ var LoadoutGrid = ( function() {
 
         RequestRefresh();
         StartTileScan();
+
+        DumpSlots('open', 'ct');
+        DumpSlots('open', 't');
 
         if (!m_inventoryUpdatedHandler) {
             m_inventoryUpdatedHandler = $.RegisterForUnhandledEvent('PanoramaComponent_MyPersona_InventoryUpdated', OnMyPersonaInventoryUpdated);
@@ -67,12 +72,20 @@ var LoadoutGrid = ( function() {
         $.Schedule(0.2, DoRefresh);
     }
 
+    function UpdateAspectClass() {
+        let elRoot = $.GetContextPanel();
+        while (elRoot.GetParent()) elRoot = elRoot.GetParent();
+        let w = elRoot.actuallayoutwidth, h = elRoot.actuallayoutheight;
+        if (w > 0 && h > 0) $.GetContextPanel().SetHasClass('loadout-narrow', w / h < 1.5);
+    }
+
     function DoRefresh() {
         if (m_dragItemId && m_elDragSource && m_elDragSource.IsValid()) {
             $.Schedule(0.05, DoRefresh);
             return;
         }
         m_refreshPending = false;
+        UpdateAspectClass();
         FillOutRowItems('ct');
         FillOutRowItems('t');
         FillOutGridItems('ct');
@@ -98,9 +111,8 @@ var LoadoutGrid = ( function() {
 
         if (newItemId && newItemId !== '0') {
             let slot = InventoryAPI.GetSlot(newItemId);
-            if (IsWeaponSlot(slot)) {
-                m_currentCharWeaponId['ct'] = newItemId;
-                m_currentCharWeaponId['t'] = newItemId;
+            if (IsWeaponSlot(slot) && Date.now() - m_lastDragTime > 2000) {
+                m_currentCharWeaponId[m_selectedTeam] = newItemId;
             }
         }
 
@@ -211,6 +223,11 @@ var LoadoutGrid = ( function() {
         }
 
         UiToolkitAPI.HideCustomLayoutTooltip('JsLoadoutItemTooltip');
+        $.Schedule(0.5, () => {
+            DumpSlots('switch', 'ct');
+            DumpSlots('switch', 't');
+        });
+
         $.DispatchEvent('PlaySoundEffect', 'UIPanorama.submenu_select', 'MOUSE');
     }
 
@@ -698,7 +715,7 @@ var LoadoutGrid = ( function() {
         
         let elGrid = $.GetContextPanel().FindChildInLayoutFile('id-loadout-grid-slots-' + m_selectedTeam);
         if (elGrid) {
-            for (let group of ['secondary0', 'secondary', 'smg', 'rifle']) {
+            for (let group of ['secondary0', 'secondary', 'smg', 'heavy', 'rifle']) {
                 let btn = elGrid.FindChildInLayoutFile('id-loadout-btn-' + group);
                 if (btn) {
                     btn.checked = Boolean(group == selectedGroup && (!selectedItemDef || selectedItemDef == 'all'));
@@ -994,36 +1011,45 @@ function OpenContextMenu( elPanel )
 
         if (from === 'secondary' || to === 'secondary')
             return from === to && IsStartingPistol(itemId) === (targetSlot === 'secondary0');
-        if (to === 'smg') return from === 'smg' || from === 'heavy';
         return from === to;
     }
 
-    function LogLoadout(team) {
-        let list = m_arrMovableWeaponSlots.filter(slot => !['melee', 'c4'].includes(slot)).map(slot => {
+    function DumpSlots(tag, team) {
+        let list = ['secondary0'].concat(m_arrMovableWeaponSlots).map(slot => {
             let id = LoadoutAPI.GetItemID(team, slot);
-            return (id && id !== '0') ? slot + '=' + InventoryAPI.GetItemDefinitionName(id).replace('weapon_', '') : '';
+            return slot + '=' + InventoryAPI.GetItemDefinitionName(id) + '#' + id;
         });
-        $.Msg('[loadout] now ' + team + ': ' + list.filter(x => x).join(' '));
     }
 
     function EquipDroppedItem(selectedTeam, itemId, newSlot) {
         let team = OverrideTeam(selectedTeam, newSlot);
         if (!CanEquip(team, itemId, newSlot)) {
-            $.Msg('[loadout] refused: ' + InventoryAPI.GetItemDefinitionName(itemId) + ' (slot "' + InventoryAPI.GetSlot(itemId) + '") -> ' + team + ' ' + newSlot);
             $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_notequipped', 'MOUSE');
             return;
         }
 
         let isWeapon = IsWeaponSlot(newSlot);
         let defName = InventoryAPI.GetItemDefinitionName(itemId);
+        let fromSlot = isWeapon && m_arrMovableWeaponSlots.concat('secondary0').find(s =>
+            InventoryAPI.GetItemDefinitionName(LoadoutAPI.GetItemID(team, s)) === defName);
+        let displacedId = LoadoutAPI.GetItemID(team, newSlot);
+
+        m_lastDragTime = Date.now();
+        DumpSlots('before (equip ' + defName + '#' + itemId + ' -> ' + newSlot + ')', team);
         if (!LoadoutAPI.EquipItemInSlot(team, itemId, newSlot)) {
             $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_notequipped', 'MOUSE');
             return;
         }
 
         if (isWeapon) {
-            $.Msg('[loadout] moved ' + defName + ' -> ' + team + ' ' + newSlot);
-            $.Schedule(1.0, () => LogLoadout(team));
+            DumpSlots('after', team);
+            if (fromSlot && fromSlot !== newSlot && CanEquip(team, displacedId, fromSlot)) {
+                $.Schedule(0.05, () => {
+                    let ok = LoadoutAPI.EquipItemInSlot(team, displacedId, fromSlot);
+                    RequestRefresh();
+                });
+            }
+            $.Schedule(1.0, () => DumpSlots('1s later', team));
         }
         if (isWeapon) m_currentCharWeaponId[selectedTeam] = itemId;
         $.DispatchEvent('PlaySoundEffect', 'UIPanorama.inventory_item_putdown', 'MOUSE');

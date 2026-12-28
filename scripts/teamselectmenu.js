@@ -4,9 +4,20 @@ var TeamSelectMenu;
 (function (TeamSelectMenu) {
     var m_highlightedTeam = 0;
     let m_errorTimerHandle = false;
+    const m_confirmHoldTimers = {};
 
     const CAMERA_PRESET_T = 1;
     const CAMERA_PRESET_CT = 2;
+
+    function _GetTeamPreviewWeaponItemId(teamstring) {
+        if (teamstring === 't' || teamstring === 'TERRORIST') {
+            return LoadoutAPI.GetItemID('t', 'melee') || LoadoutAPI.GetDefaultItem('t', 'melee');
+        }
+        if (teamstring === 'ct' || teamstring === 'CT') {
+            return LoadoutAPI.GetItemID('ct', 'rifle4') || LoadoutAPI.GetDefaultItem('ct', 'rifle4');
+        }
+        return LoadoutAPI.GetItemID(teamstring, 'secondary0');
+    }
 
     function _Init() {
         _SetUpTeamSelectBtns();
@@ -63,7 +74,7 @@ var TeamSelectMenu;
 
         elLabel.SetDialogVariable("botlabel", $.Localize(countBots === 1 ? "#team_select_bot" : "#team_select_bots"));
         elLabel.SetDialogVariable("playerlabel", $.Localize(countPlayers === 1 ? "#team_select_player" : "#team_select_players"));
-        
+
         elLabel.SetDialogVariableInt("bots", countBots);
         elLabel.SetDialogVariableInt("players", countPlayers);
         elLabel.text = $.Localize("#team_select_bot_player_count", elLabel);
@@ -79,7 +90,7 @@ var TeamSelectMenu;
             if (elTimer) {
                 let elTimerBar = elTimer.FindChildInLayoutFile("AutojoinTimerBar");
                 if (elTimerBar) elTimerBar.DeleteAsync(0);
-                
+
                 elTimerBar = $.CreatePanel("Panel", elTimer, "AutojoinTimerBar");
                 elTimerBar.style.animationDuration = nTimeout + "s";
                 elTimerBar.AddClass("team-select__timer__bar");
@@ -92,20 +103,41 @@ var TeamSelectMenu;
         }
     }
 
+    function _ClearConfirmTimer(panelId) {
+        if (m_confirmHoldTimers[panelId]) {
+            $.CancelScheduled(m_confirmHoldTimers[panelId]);
+            delete m_confirmHoldTimers[panelId];
+        }
+    }
+
+    function _ApplyConfirmActivity(elModelPanel, bHighlightClass) {
+        if (!elModelPanel || !elModelPanel.IsValid()) return;
+        const isT = elModelPanel.id === 'TeamCharT';
+        const teamstring = isT ? 't' : 'ct';
+        const weaponId = _GetTeamPreviewWeaponItemId(teamstring);
+
+        elModelPanel.GetParent().SetHasClass('highlight', !!bHighlightClass);
+        elModelPanel.ResetActivityModifiers();
+        elModelPanel.ApplyActivityModifier(isT ? 'terrorist' : 'ct');
+
+        if (weaponId) {
+            const weaponName = ItemInfo.GetItemDefinitionName(weaponId);
+            const weaponType = InventoryAPI.GetWeaponTypeString(weaponId);
+            if (weaponName) elModelPanel.ApplyActivityModifier(weaponName);
+            if (weaponType) elModelPanel.ApplyActivityModifier(weaponType);
+        }
+
+        elModelPanel.PlayActivity('ACT_CSGO_UIPLAYER_CONFIRM', true);
+    }
+
     function _HighlightPanel(elModelPanel) {
         if (!elModelPanel) return;
-        elModelPanel.GetParent().SetHasClass('highlight', true);
-        elModelPanel.ResetActivityModifiers();
-        elModelPanel.ApplyActivityModifier(elModelPanel.id === 'TeamCharT' ? 'terrorist' : 'ct');
-        elModelPanel.PlayActivity('ACT_CSGO_UIPLAYER_CONFIRM', true);
+        _ApplyConfirmActivity(elModelPanel, true);
     }
 
     function _UnhighlightPanel(elModelPanel) {
         if (!elModelPanel || !elModelPanel.IsValid()) return;
-        elModelPanel.GetParent().SetHasClass('highlight', false);
-        elModelPanel.ApplyActivityModifier(elModelPanel.id === 'TeamCharT' ? 'terrorist' : 'ct');
-        elModelPanel.ApplyActivityModifier('Pistol');
-        elModelPanel.PlayActivity('ACT_CSGO_UIPLAYER_IDLE', true);
+        _ApplyConfirmActivity(elModelPanel, false);
     }
 
     function _SelectTeam(team) {
@@ -189,12 +221,20 @@ var TeamSelectMenu;
         var settings = ItemInfo.GetOrUpdateVanityCharacterSettings(LoadoutAPI.GetItemID(teamstring, 'customplayer'));
         settings.panel = playerPanel;
         settings.cameraPreset = paramsettings.cameraPreset;
-        settings.weaponItemId = LoadoutAPI.GetItemID(teamstring, "secondary0");
+        settings.weaponItemId = _GetTeamPreviewWeaponItemId(teamstring);
+        settings.activity = 'ACT_CSGO_UIPLAYER_CONFIRM';
+        settings.immediate = true;
         if (settings.charItemId === LoadoutAPI.GetDefaultItem(teamstring, 'customplayer')) {
             settings.modelOverride = (teamstring == 'ct') ? MockAdapter.GetPlayerItemCT($.GetContextPanel()) : MockAdapter.GetPlayerItemTerrorist($.GetContextPanel());
             settings.charItemId = undefined;
         }
         CharacterAnims.PlayAnimsOnPanel(settings);
+
+        _ClearConfirmTimer(playerPanel.id);
+        m_confirmHoldTimers[playerPanel.id] = $.Schedule(0.05, () => {
+            delete m_confirmHoldTimers[playerPanel.id];
+            _ApplyConfirmActivity(playerPanel, playerPanel.GetParent().BHasClass('highlight'));
+        });
     }
 
     function _PopulatePlayerList() {
@@ -212,20 +252,20 @@ var TeamSelectMenu;
             for (var j in players) {
                 var xuid = players[j];
                 _UpdatePlayer(xuid, teamName);
-                xuidsOnTeam.push(xuid.toString()); 
+                xuidsOnTeam.push(xuid.toString());
                 if (MockAdapter.IsFakePlayer(xuid)) countBots++;
             }
 
             var listId = (teamName === 'TERRORIST') ? 'List-0' : 'List-1';
             var elList = $('#' + listId);
-            
+
             if (elList) {
                 var elTeammates = elList.FindChild('Teammates') || elList;
                 if (elTeammates) {
                     elTeammates.RemoveClass('hidden');
                     elTeammates.Children().forEach(function(element) {
-                        var bShouldBeVisible = (xuidsOnTeam.indexOf(element.id) !== -1) && 
-                                              MockAdapter.IsPlayerConnected(element.id) && 
+                        var bShouldBeVisible = (xuidsOnTeam.indexOf(element.id) !== -1) &&
+                                              MockAdapter.IsPlayerConnected(element.id) &&
                                               (teamName === MockAdapter.GetPlayerTeamName(element.id));
 
                         if (!bShouldBeVisible) {
@@ -268,7 +308,7 @@ var TeamSelectMenu;
             elAvatar.SetAttributeString('xuid', xuid.toString());
             elAvatar.BLoadLayout('file://{resources}/layout/avatar.xml', false, false);
             elAvatar.BLoadLayoutSnippet('AvatarParty');
-            
+
             if (elName) {
                 elTeammate.MoveChildBefore(elAvatar, elName);
             }
@@ -292,11 +332,14 @@ var TeamSelectMenu;
     function _SetPlayerModel(team, charItemId, weaponItemId) {
         var elChar = (team == 'CT') ? $.GetContextPanel().FindChildInLayoutFile('TeamCharCT') : $.GetContextPanel().FindChildInLayoutFile('TeamCharT');
         if (!elChar) return;
+        const resolvedWeapon = weaponItemId || _GetTeamPreviewWeaponItemId(team);
         CharacterAnims.PlayAnimsOnPanel({
             panel: elChar,
             team: team,
             charItemId: charItemId,
-            weaponItemId: weaponItemId,
+            weaponItemId: resolvedWeapon,
+            activity: 'ACT_CSGO_UIPLAYER_CONFIRM',
+            immediate: true,
             cameraPreset: (team == 'CT' ? CAMERA_PRESET_CT : CAMERA_PRESET_T)
         });
         elChar.GetParent().TriggerClass('highlit-player');
@@ -322,6 +365,8 @@ var TeamSelectMenu;
     }
 
     function _HidePanel() {
+        _ClearConfirmTimer('TeamCharT');
+        _ClearConfirmTimer('TeamCharCT');
         $.DispatchEvent('CSGOShowTeamSelectMenu', false);
     }
     TeamSelectMenu.HidePanel = _HidePanel;

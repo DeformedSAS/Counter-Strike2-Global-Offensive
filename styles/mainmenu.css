@@ -120,7 +120,6 @@ CSGOMainMenu.PopupBackgroundBlur.pet-event-blur #MainMenuInput
 	horizontal-align: center;
 	vertical-align: middle;
     opacity: 1;
-	brightness: 1;
     transition-property: opacity; 
     transition-duration: 0.7s; 
     transition-timing-function: ease-in-out; 
@@ -1027,7 +1026,7 @@ CSGOMainMenu.PopupBackgroundBlur.pet-event-blur #MainMenuInput
 {
     height: 100%;
     width: 100%;
-    opacity: .9;
+    opacity: 1;
     background-color: blurBackgroundColor;
 }
 

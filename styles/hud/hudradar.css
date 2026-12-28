@@ -827,17 +827,57 @@ CSGOHudRadar Label
     background-color: hud-blur-bg-color;
 }
 
-.radar-blur--round
-{
-    width: Radar_VisSize_Round;
-    height: Radar_VisSize_Round;
-    border-radius: 50% / 50%;
-		always-cache-composition-layer: true;
-	overflow: clip;
-}
-
 .radar-blur--square
 {
     width: Radar_WithBorderSize_Square;
     height: Radar_WithBorderSize_Square;
 }
+
+
+/* don't use this please.. */
+.rb { horizontal-align: center; vertical-align: center; background-color: #00000001; }
+#RB1 { width: 250px; height: 9px; }
+#RB2 { width: 249px; height: 17px; }
+#RB3 { width: 249px; height: 26px; }
+#RB4 { width: 248px; height: 35px; }
+#RB5 { width: 246px; height: 43px; }
+#RB6 { width: 245px; height: 52px; }
+#RB7 { width: 243px; height: 60px; }
+#RB8 { width: 240px; height: 69px; }
+#RB9 { width: 238px; height: 77px; }
+#RB10 { width: 235px; height: 86px; }
+#RB11 { width: 232px; height: 94px; }
+#RB12 { width: 228px; height: 102px; }
+#RB13 { width: 225px; height: 110px; }
+#RB14 { width: 221px; height: 117px; }
+#RB15 { width: 217px; height: 125px; }
+#RB16 { width: 212px; height: 132px; }
+#RB17 { width: 207px; height: 140px; }
+#RB18 { width: 202px; height: 147px; }
+#RB19 { width: 197px; height: 154px; }
+#RB20 { width: 192px; height: 161px; }
+#RB21 { width: 186px; height: 167px; }
+#RB22 { width: 180px; height: 174px; }
+#RB23 { width: 174px; height: 180px; }
+#RB24 { width: 167px; height: 186px; }
+#RB25 { width: 161px; height: 192px; }
+#RB26 { width: 154px; height: 197px; }
+#RB27 { width: 147px; height: 202px; }
+#RB28 { width: 140px; height: 207px; }
+#RB29 { width: 132px; height: 212px; }
+#RB30 { width: 125px; height: 217px; }
+#RB31 { width: 117px; height: 221px; }
+#RB32 { width: 110px; height: 225px; }
+#RB33 { width: 102px; height: 228px; }
+#RB34 { width: 94px; height: 232px; }
+#RB35 { width: 86px; height: 235px; }
+#RB36 { width: 77px; height: 238px; }
+#RB37 { width: 69px; height: 240px; }
+#RB38 { width: 60px; height: 243px; }
+#RB39 { width: 52px; height: 245px; }
+#RB40 { width: 43px; height: 246px; }
+#RB41 { width: 35px; height: 248px; }
+#RB42 { width: 26px; height: 249px; }
+#RB43 { width: 17px; height: 249px; }
+#RB44 { width: 9px; height: 250px; }
+.Radar__Round--BorderClass { border-width: 2px; }

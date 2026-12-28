@@ -5,3 +5,8 @@
     transition-duration: .25s;
     transition-timing-function: ease-in-out;
 }
+#YTMusicHTML
+{
+    -s2-mix-blend-mode: screen;
+}
+#main-content { background-color: #000000cc; }

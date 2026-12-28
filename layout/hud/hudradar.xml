@@ -61,8 +61,51 @@
     </snippets>
 <CSGOHudRadar class="hud-radar" hittest="false">
     <Panel id="Radar" clampfractionalpixelpositions="false">
-        <Panel id="Radar__Round">
-		<Panel id="RadarBlurRound" class="radar-blur radar-blur--round" hittest="false" />
+        <Panel id="Radar__Round"> <!-- this is SO fucking stupid, but it works.. nobody should use this method of making round blur.. -->
+			<Panel id="RB1" class="rb" hittest="false" />
+			<Panel id="RB2" class="rb" hittest="false" />
+			<Panel id="RB3" class="rb" hittest="false" />
+			<Panel id="RB4" class="rb" hittest="false" />
+			<Panel id="RB5" class="rb" hittest="false" />
+			<Panel id="RB6" class="rb" hittest="false" />
+			<Panel id="RB7" class="rb" hittest="false" />
+			<Panel id="RB8" class="rb" hittest="false" />
+			<Panel id="RB9" class="rb" hittest="false" />
+			<Panel id="RB10" class="rb" hittest="false" />
+			<Panel id="RB11" class="rb" hittest="false" />
+			<Panel id="RB12" class="rb" hittest="false" />
+			<Panel id="RB13" class="rb" hittest="false" />
+			<Panel id="RB14" class="rb" hittest="false" />
+			<Panel id="RB15" class="rb" hittest="false" />
+			<Panel id="RB16" class="rb" hittest="false" />
+			<Panel id="RB17" class="rb" hittest="false" />
+			<Panel id="RB18" class="rb" hittest="false" />
+			<Panel id="RB19" class="rb" hittest="false" />
+			<Panel id="RB20" class="rb" hittest="false" />
+			<Panel id="RB21" class="rb" hittest="false" />
+			<Panel id="RB22" class="rb" hittest="false" />
+			<Panel id="RB23" class="rb" hittest="false" />
+			<Panel id="RB24" class="rb" hittest="false" />
+			<Panel id="RB25" class="rb" hittest="false" />
+			<Panel id="RB26" class="rb" hittest="false" />
+			<Panel id="RB27" class="rb" hittest="false" />
+			<Panel id="RB28" class="rb" hittest="false" />
+			<Panel id="RB29" class="rb" hittest="false" />
+			<Panel id="RB30" class="rb" hittest="false" />
+			<Panel id="RB31" class="rb" hittest="false" />
+			<Panel id="RB32" class="rb" hittest="false" />
+			<Panel id="RB33" class="rb" hittest="false" />
+			<Panel id="RB34" class="rb" hittest="false" />
+			<Panel id="RB35" class="rb" hittest="false" />
+			<Panel id="RB36" class="rb" hittest="false" />
+			<Panel id="RB37" class="rb" hittest="false" />
+			<Panel id="RB38" class="rb" hittest="false" />
+			<Panel id="RB39" class="rb" hittest="false" />
+			<Panel id="RB40" class="rb" hittest="false" />
+			<Panel id="RB41" class="rb" hittest="false" />
+			<Panel id="RB42" class="rb" hittest="false" />
+			<Panel id="RB43" class="rb" hittest="false" />
+			<Panel id="RB44" class="rb" hittest="false" />
             <Panel id="Radar__Round--Inner">
                 <Panel id="Radar__Round--InnerTransform" force-no-composition-layer="true" class="additive" />
             </Panel>

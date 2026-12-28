@@ -60,6 +60,8 @@
 	text-transform: uppercase;
 	letter-spacing: 2px;
 	font-size: 12px;
+	font-family: Stratum2;
+	font-weight: bold;
 }
 
 #ConsoleLog
@@ -74,7 +76,8 @@
 {
 	font-size: 14px;
 	margin: 2px;
-	font-family: Courier New,Courier;
+	font-family: Stratum2;
+	font-weight: medium;
 	cursor: text;
 }
 
@@ -85,6 +88,8 @@
 	background-color: black;
 	color: white;
 	padding: 4px;
+		font-family: Stratum2;
+	font-weight: medium;
 	font-size: 16px;
 }
 
@@ -106,6 +111,8 @@ TextEntryAutocomplete > Label
 	color: #ffffff99;
 	background-color: #3d4448;
 	font-size: 15px;
+	font-family: Stratum2;
+	font-weight: medium;
 	border-top: 1px solid #00000066;
 	border-bottom: 1px solid #00000066;
 	transition-property: background-color;

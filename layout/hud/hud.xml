@@ -11,7 +11,7 @@
 
     <CSGOHud hittest="false">
         
-        <CSGOBlurTarget id="HudBlurSecondary" blurrects="MapDraft HudHintText HudProgressBar HudAlerts RoundImpactScoreMain jsHudSpecplayer__Bg RadarBlurSquare" class="HudBlur" hittest="false" hittestchildren="false">
+        <CSGOBlurTarget id="HudBlurSecondary" blurrects="MapDraft HudHintText HudProgressBar HudAlerts RoundImpactScoreMain jsHudSpecplayer__Bg RadarBlurSquare RB1 RB2 RB3 RB4 RB5 RB6 RB7 RB8 RB9 RB10 RB11 RB12 RB13 RB14 RB15 RB16 RB17 RB18 RB19 RB20 RB21 RB22 RB23 RB24 RB25 RB26 RB27 RB28 RB29 RB30 RB31 RB32 RB33 RB34 RB35 RB36 RB37 RB38 RB39 RB40 RB41 RB42 RB43 RB44" class="HudBlur" hittest="false" hittestchildren="false">
             <CSGOBackbufferImagePanel class="full-width full-height" />
         </CSGOBlurTarget>
 

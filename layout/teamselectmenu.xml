@@ -8,6 +8,7 @@
 
 	<scripts>
 		<include src="file://{resources}/scripts/common/characteranims.js" />
+		<include src="file://{resources}/scripts/common/iteminfo.js" />
 		<include src="file://{resources}/scripts/versus.js" />
 		<include src="file://{resources}/scripts/teamselectmenu.js" />
 		<include src="file://{resources}/scripts/common/teamcolor.js" />
